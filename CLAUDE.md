@@ -2,7 +2,7 @@
 
 A curated list of free online resources about sign languages around the world: dictionaries, courses, corpora, research and media in sign language, grouped by sign language. It is published as a GitHub README and as a website.
 
-Readers are sign language learners, native signers, interpreters and researchers. Many are Deaf, and many don't read English as a first language, so plain, accurate descriptions matter more than polish.
+Readers are sign language learners, native signers, interpreters and researchers. Some don't read English as a first language, so plain, accurate descriptions matter more than polish.
 
 ## Adding, checking or removing a resource
 
@@ -15,7 +15,7 @@ Readers are sign language learners, native signers, interpreters and researchers
 - Section headings: English name, then the native name and abbreviation in parentheses, e.g. `German Sign Language (Deutsche Gebärdensprache, DGS)`.
 - Use the site's own name for the link text. Extra information about the name goes in parentheses after the link, e.g. `(formerly BSL Zone)`.
 - The description says what the site offers, not what it is called. Don't repeat or translate the name ("The ISL Corpus Project" says nothing).
-- A good description gives: what it offers, a notable feature or its size, and who runs it if that helps trust (a university, a national body). One sentence, about 25 words at most.
+- A good description gives: what it offers, a notable feature or its size, and who runs it if that helps trust (a university, a national body). One sentence: long enough to cover those, no longer.
 - Start with a capital letter and end with a period.
 - Only state what you've checked on the live site (sizes, features, who runs it). Don't copy marketing claims.
 - Capitalise "Deaf" for the community and culture ("Deaf culture", "Deaf people").

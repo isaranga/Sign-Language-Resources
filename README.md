@@ -13,6 +13,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [Multilingual dictionaries](#multilingual-dictionaries)
 * [American Sign Language (ASL)](#american-sign-language-asl)
 * [Australian Sign Language (Auslan)](#australian-sign-language-auslan)
+* [Brazilian Sign Language (Língua Brasileira de Sinais, Libras)](#brazilian-sign-language-língua-brasileira-de-sinais-libras)
 * [British Sign Language (BSL)](#british-sign-language-bsl)
 * [Costa Rican Sign Language (Lengua de señas costarricense, LESCO)](#costa-rican-sign-language-lengua-de-señas-costarricense-lesco)
 * [Dutch Sign Language (Nederlandse Gebarentaal, NGT)](#dutch-sign-language-nederlandse-gebarentaal-ngt)
@@ -51,6 +52,9 @@ I hope you find these resources useful. If you know of any useful links that I'v
 
 ## Australian Sign Language (Auslan)
 * [Auslan SignBank](https://auslan.org.au/) - Video dictionary. The site also includes information about Auslan, the Deaf community and its history.
+
+## Brazilian Sign Language (Língua Brasileira de Sinais, Libras)
+* [Dicionário Jurídico de Libras](https://www.tjsc.jus.br/dicionario-juridico-de-libras) - Libras videos explaining legal and court terms, each with a short written definition, from the Santa Catarina State Court of Justice (in Portuguese).
 
 ## British Sign Language (BSL)
 * [SignBSL](https://www.signbsl.com/) - Video dictionary.

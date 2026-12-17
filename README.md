@@ -28,6 +28,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 ## General resources
 * [The interpreter's friend](https://theinterpretersfriend.com/) - Information about sign languages, interpreting, etc.
 * [Cultura Sorda](https://cultura-sorda.org/) - Articles and materials about sign languages and the Deaf culture in general (mainly in Spanish).
+* [Cultura Surda](https://culturasurda.net/) - Catalogue of Deaf cultural works from around the world (films, theatre, poetry, songs in sign language, Deaf cafés), with introductory texts on Deaf history and identity (in Portuguese).
 * [SIGNApuntes](https://signapuntes.foroactivo.com/) - Notes about sign languages and related themes. In Spanish.
 * [The Sign Language Dataset Compendium](https://www.sign-lang.uni-hamburg.de/lr/compendium/) - University of Hamburg overview of sign language corpora and lexical resources, searchable by language.
 * [Sign Language Processing](https://sign-language-processing.github.io/) - Survey of computational research on sign languages (datasets, recognition, translation, notation systems).

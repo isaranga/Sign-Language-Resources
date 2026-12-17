@@ -17,6 +17,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [British Sign Language (BSL)](#british-sign-language-bsl)
 * [Costa Rican Sign Language (Lengua de señas costarricense, LESCO)](#costa-rican-sign-language-lengua-de-señas-costarricense-lesco)
 * [Dutch Sign Language (Nederlandse Gebarentaal, NGT)](#dutch-sign-language-nederlandse-gebarentaal-ngt)
+* [Flemish Sign Language (Vlaamse Gebarentaal, VGT)](#flemish-sign-language-vlaamse-gebarentaal-vgt)
 * [French Sign Language (Langue des Signes Française, LSF)](#french-sign-language-langue-des-signes-française-lsf)
 * [German Sign Language (Deutsche Gebärdensprache, DGS)](#german-sign-language-deutsche-gebärdensprache-dgs)
 * [Hungarian Sign Language (Magyar jelnyelv)](#hungarian-sign-language-magyar-jelnyelv)
@@ -70,6 +71,9 @@ I hope you find these resources useful. If you know of any useful links that I'v
 ## Dutch Sign Language (Nederlandse Gebarentaal, NGT)
 * [Global Signbank](https://signbank.cls.ru.nl/) - Lexical database of NGT signs (also hosts datasets for other sign languages), linked to the Corpus NGT.
 * [Corpus NGT](https://corpusngt.nl/) - Searchable corpus of NGT conversations and narratives from signers across the Netherlands (in Dutch).
+
+## Flemish Sign Language (Vlaamse Gebarentaal, VGT)
+* [Corpus VGT](https://www.corpusvgt.be/) - Searchable videos of Deaf signers from across Flanders telling stories, discussing topics and describing name signs, filterable by region, age and gender, from Ghent University and KU Leuven (in Dutch; a teacher or researcher login unlocks more videos and annotations).
 
 ## French Sign Language (Langue des Signes Française, LSF)
 * [Wikisign](http://lsf.wikisign.org/wiki/Wikisign:Accueil) - Wiki video dictionary (in French) (no longer updated).

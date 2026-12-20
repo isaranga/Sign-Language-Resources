@@ -24,6 +24,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [Israeli Sign Language (שפת הסימנים הישראלית, שס"י)](#israeli-sign-language-שפת-הסימנים-הישראלית-שסי)
 * [Mexican Sign Language (Lengua de señas mexicana, LSM)](#mexican-sign-language-lengua-de-señas-mexicana-lsm)
 * [New Zealand Sign Language (NZSL)](#new-zealand-sign-language-nzsl)
+* [Singapore Sign Language (SgSL)](#singapore-sign-language-sgsl)
 * [Spanish Sign Language (Lengua de signos española, LSE)](#spanish-sign-language-lengua-de-signos-española-lse)
 * [Swedish Sign Language (Svenskt teckenspråk, STS)](#swedish-sign-language-svenskt-teckenspråk-sts)
 
@@ -100,6 +101,9 @@ I hope you find these resources useful. If you know of any useful links that I'v
 ## New Zealand Sign Language (NZSL)
 * [The Online Dictionary of New Zealand Sign Language](https://www.nzsl.nz/) - Video dictionary (can be searched by English or Maori keywords).
 * [TeachSign](https://www.teachsign.org.nz/learners/learning-resources/) - Portal of resources for NZSL learners.
+
+## Singapore Sign Language (SgSL)
+* [SgSL Sign Bank](https://blogs.ntu.edu.sg/sgslsignbank/) - Dictionary of over 1,600 signs, each shown as an animated GIF with a written description of handshape, orientation and location (Nanyang Technological University and the Singapore Association for the Deaf).
 
 ## Spanish Sign Language (Lengua de signos española, LSE)
 * [CNLSE (Centro de Normalización Lingüística de la Lengua de Signos Española)](https://cnlse.es/en?set_language=en) - Centre for the Language Normalization of the Spanish Sign Language (In Spanish, LSE, English and International Sign).

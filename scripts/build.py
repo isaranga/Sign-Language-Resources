@@ -231,12 +231,12 @@ def report_warnings(warnings: list[str]) -> None:
             print(f"::warning file=data/resources.toml::{w.strip()}")
 
 
-def last_updated(readme: Path) -> dt.date:
-    """Date of the last commit touching README.md."""
+def last_updated(data: Path) -> dt.date:
+    """Date of the last commit touching the data file, i.e. when the list last changed."""
     try:
         out = subprocess.run(
-            ["git", "log", "-1", "--format=%cs", "--", readme.name],
-            cwd=readme.parent,
+            ["git", "log", "-1", "--format=%cs", "--", data.name],
+            cwd=data.parent,
             capture_output=True,
             text=True,
             check=True,
@@ -244,9 +244,9 @@ def last_updated(readme: Path) -> dt.date:
     except OSError as exc:
         raise BuildError(f"Couldn't run git to find the last-updated date: {exc}") from exc
     except subprocess.CalledProcessError as exc:
-        raise BuildError(f"git log failed for {readme}: {exc.stderr.strip()}") from exc
+        raise BuildError(f"git log failed for {data}: {exc.stderr.strip()}") from exc
     if not out:
-        raise BuildError(f"{readme} has no commits, so there's no last-updated date.")
+        raise BuildError(f"{data} has no commits, so there's no last-updated date.")
     return dt.date.fromisoformat(out)
 
 
@@ -342,7 +342,7 @@ def build(data: Path, readme: Path, out_dir: Path) -> int:
     sections = load_data(data.read_text(encoding="utf-8"))
     readme.write_text(render_readme(sections), encoding="utf-8")
 
-    page = render_site(sections, last_updated(readme))
+    page = render_site(sections, last_updated(data))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     return sum(len(s.resources) for s in sections)

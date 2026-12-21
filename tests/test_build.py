@@ -61,8 +61,7 @@ class ValidateTest(unittest.TestCase):
         self.assertIn("must start with https://", self.errors(section(resource(url="ftp://x.org/"))))
         self.assertIn("must start with https://", self.errors(section(resource(url="example.org"))))
         self.assertIn("has a space", self.errors(section(resource(url="https://x.org/a b"))))
-        _, warnings = build.validate(section(resource(url="http://x.org/")))
-        self.assertEqual(len(warnings), 1)
+        self.assertIn("must start with https://", self.errors(section(resource(url="http://x.org/"))))
 
     def test_description_format(self):
         self.assertIn("capital letter", self.errors(section(resource(description="things."))))

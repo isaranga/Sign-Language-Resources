@@ -62,7 +62,7 @@ name = "Multilingual dictionaries"
 
   [[section.resource]]
   name = "Asian SignBank"
-  url = "http://cslds.org/asiansignbank/"
+  url = "https://cslds.org/asiansignbank/"
   description = "Video dictionary for several Asian sign languages."
 
 [[section]]
@@ -200,7 +200,7 @@ abbr = "LSF"
 
   [[section.resource]]
   name = "Wikisign"
-  url = "http://lsf.wikisign.org/wiki/Wikisign:Accueil"
+  url = "https://lsf.wikisign.org/wiki/Wikisign:Accueil"
   description = "Wiki video dictionary (in French) (no longer updated)."
 
   [[section.resource]]
@@ -226,7 +226,7 @@ abbr = "DGS"
   [[section.resource]]
   name = "DGS-Korpus"
   url = "https://www.sign-lang.uni-hamburg.de/dgs-korpus/"
-  description = "The DGS Corpus project (in German and English)."
+  description = "Long-term project (2009–2027) of the Academy of Sciences in Hamburg documenting everyday DGS across Germany, with access to the public corpus (MEINE DGS, including annotated versions) and a corpus-based DGS–German dictionary (in German and English)."
 
   [[section.resource]]
   name = "MEINE DGS"
@@ -255,12 +255,12 @@ abbr = 'שס"י'
   [[section.resource]]
   name = "The Corpus of Israeli Sign Language"
   url = "https://islcorpus.com/"
-  description = "The ISL Corpus Project."
+  description = "Videos of 120 Deaf signers from four regions of Israel in conversations, stories and picture-naming tasks, with written descriptions of the signing, from Bar-Ilan University (in English, Hebrew and Arabic; free registration to see all data)."
 
   [[section.resource]]
   name = "Sign Language Research Lab"
   url = "https://signlab.haifa.ac.il/"
-  description = "University of Haifa."
+  description = "University of Haifa research group studying Israeli Sign Language, Al-Sayyid Bedouin Sign Language and other village sign languages in Israel, with short summaries of each project."
 
   [[section.resource]]
   name = "ISL Dictionary"
@@ -309,7 +309,7 @@ abbr = "LSE"
   [[section.resource]]
   name = "CNLSE (Centro de Normalización Lingüística de la Lengua de Signos Española)"
   url = "https://cnlse.es/en?set_language=en"
-  description = "Centre for the Language Normalization of the Spanish Sign Language (In Spanish, LSE, English and International Sign)."
+  description = "Spanish state body for LSE, with a virtual library on sign language and the Deaf community, an LSE grammar illustrated with corpus examples (GramLSE), the LSE corpus (CORLSE) and answers to language questions (in Spanish, LSE, English and International Sign)."
 
 [[section]]
 name = "Swedish Sign Language"

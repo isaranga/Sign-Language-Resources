@@ -42,7 +42,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 ## Multilingual dictionaries
 * [Spread the Sign](https://www.spreadthesign.com) - Multilingual video dictionary in several sign languages (mainly European).
 * [Sématos](https://www.sematos.eu/) - Multilingual video dictionary in five sign languages: Catalan (LSC), Spanish (LSE), French (LSF), German (DGS) and International Sign Language (ISL).
-* [Asian SignBank](http://cslds.org/asiansignbank/) - Video dictionary for several Asian sign languages.
+* [Asian SignBank](https://cslds.org/asiansignbank/) - Video dictionary for several Asian sign languages.
 
 ## American Sign Language (ASL)
 * [Signing Savvy](https://signingsavvy.com) - Video dictionary.
@@ -78,13 +78,13 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [Corpus VGT](https://www.corpusvgt.be/) - Searchable videos of Deaf signers from across Flanders telling stories, discussing topics and describing name signs, filterable by region, age and gender, from Ghent University and KU Leuven (in Dutch; a teacher or researcher login unlocks more videos and annotations).
 
 ## French Sign Language (Langue des Signes Française, LSF)
-* [Wikisign](http://lsf.wikisign.org/wiki/Wikisign:Accueil) - Wiki video dictionary (in French) (no longer updated).
+* [Wikisign](https://lsf.wikisign.org/wiki/Wikisign:Accueil) - Wiki video dictionary (in French) (no longer updated).
 * [Elix](https://dico.elix-lsf.fr/) - Collaborative French/LSF video dictionary with definitions signed in LSF (in French).
 
 ## German Sign Language (Deutsche Gebärdensprache, DGS)
 * [SignDict](https://signdict.org/) - Video dictionary, +5,000 signs (in German and English).
 * [IDGS](https://www.idgs.uni-hamburg.de/en.html) - Institute of German Sign Language and Communication of the Deaf, University of Hamburg.
-* [DGS-Korpus](https://www.sign-lang.uni-hamburg.de/dgs-korpus/) - The DGS Corpus project (in German and English).
+* [DGS-Korpus](https://www.sign-lang.uni-hamburg.de/dgs-korpus/) - Long-term project (2009–2027) of the Academy of Sciences in Hamburg documenting everyday DGS across Germany, with access to the public corpus (MEINE DGS, including annotated versions) and a corpus-based DGS–German dictionary (in German and English).
 * [MEINE DGS](https://www.meine-dgs.de/) - Public portal of the DGS Corpus: ~50 hours of conversations and stories in DGS with German subtitles.
 * [Sign2MINT](https://sign2mint.de/) - DGS dictionary of technical signs for science, technology, engineering and mathematics (STEM/MINT) (in German).
 
@@ -92,8 +92,8 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [Hallatlan](https://www.hallatlan.hu/) - Video dictionary (3,000+ signs by topic) and weekly news in sign language, by the Hallatlan Foundation; also offers paid A1–C1 courses (in Hungarian).
 
 ## Israeli Sign Language (שפת הסימנים הישראלית, שס"י)
-* [The Corpus of Israeli Sign Language](https://islcorpus.com/) - The ISL Corpus Project.
-* [Sign Language Research Lab](https://signlab.haifa.ac.il/) - University of Haifa.
+* [The Corpus of Israeli Sign Language](https://islcorpus.com/) - Videos of 120 Deaf signers from four regions of Israel in conversations, stories and picture-naming tasks, with written descriptions of the signing, from Bar-Ilan University (in English, Hebrew and Arabic; free registration to see all data).
+* [Sign Language Research Lab](https://signlab.haifa.ac.il/) - University of Haifa research group studying Israeli Sign Language, Al-Sayyid Bedouin Sign Language and other village sign languages in Israel, with short summaries of each project.
 * [ISL Dictionary](https://isl.danfishgold.com/) - Video dictionary of about 2,300 Israeli Sign Language signs, based on the former SELA online dictionary (Hebrew, partial English).
 
 ## Mexican Sign Language (Lengua de señas mexicana, LSM)
@@ -107,7 +107,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [SgSL Sign Bank](https://blogs.ntu.edu.sg/sgslsignbank/) - Dictionary of over 1,600 signs, each shown as an animated GIF with a written description of handshape, orientation and location (Nanyang Technological University and the Singapore Association for the Deaf).
 
 ## Spanish Sign Language (Lengua de signos española, LSE)
-* [CNLSE (Centro de Normalización Lingüística de la Lengua de Signos Española)](https://cnlse.es/en?set_language=en) - Centre for the Language Normalization of the Spanish Sign Language (In Spanish, LSE, English and International Sign).
+* [CNLSE (Centro de Normalización Lingüística de la Lengua de Signos Española)](https://cnlse.es/en?set_language=en) - Spanish state body for LSE, with a virtual library on sign language and the Deaf community, an LSE grammar illustrated with corpus examples (GramLSE), the LSE corpus (CORLSE) and answers to language questions (in Spanish, LSE, English and International Sign).
 
 ## Swedish Sign Language (Svenskt teckenspråk, STS)
 * [Svenskt teckenspråkslexikon](https://teckensprakslexikon.su.se/) - Video dictionary by Stockholm University, searchable by word, handshape, location and topic (in Swedish).

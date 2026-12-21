@@ -62,7 +62,7 @@ name = "Multilingual dictionaries"
 
   [[section.resource]]
   name = "Asian SignBank"
-  url = "http://cslds.org/asiansignbank/"
+  url = "https://cslds.org/asiansignbank/"
   description = "Video dictionary for several Asian sign languages."
 
 [[section]]
@@ -200,7 +200,7 @@ abbr = "LSF"
 
   [[section.resource]]
   name = "Wikisign"
-  url = "http://lsf.wikisign.org/wiki/Wikisign:Accueil"
+  url = "https://lsf.wikisign.org/wiki/Wikisign:Accueil"
   description = "Wiki video dictionary (in French) (no longer updated)."
 
   [[section.resource]]

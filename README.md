@@ -42,7 +42,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 ## Multilingual dictionaries
 * [Spread the Sign](https://www.spreadthesign.com) - Multilingual video dictionary in several sign languages (mainly European).
 * [Sématos](https://www.sematos.eu/) - Multilingual video dictionary in five sign languages: Catalan (LSC), Spanish (LSE), French (LSF), German (DGS) and International Sign Language (ISL).
-* [Asian SignBank](http://cslds.org/asiansignbank/) - Video dictionary for several Asian sign languages.
+* [Asian SignBank](https://cslds.org/asiansignbank/) - Video dictionary for several Asian sign languages.
 
 ## American Sign Language (ASL)
 * [Signing Savvy](https://signingsavvy.com) - Video dictionary.
@@ -78,7 +78,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [Corpus VGT](https://www.corpusvgt.be/) - Searchable videos of Deaf signers from across Flanders telling stories, discussing topics and describing name signs, filterable by region, age and gender, from Ghent University and KU Leuven (in Dutch; a teacher or researcher login unlocks more videos and annotations).
 
 ## French Sign Language (Langue des Signes Française, LSF)
-* [Wikisign](http://lsf.wikisign.org/wiki/Wikisign:Accueil) - Wiki video dictionary (in French) (no longer updated).
+* [Wikisign](https://lsf.wikisign.org/wiki/Wikisign:Accueil) - Wiki video dictionary (in French) (no longer updated).
 * [Elix](https://dico.elix-lsf.fr/) - Collaborative French/LSF video dictionary with definitions signed in LSF (in French).
 
 ## German Sign Language (Deutsche Gebärdensprache, DGS)

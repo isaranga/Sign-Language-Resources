@@ -1,6 +1,6 @@
 ---
 name: check-resource
-description: Check a suggested sign language resource URL against this repo's inclusion criteria (CONTRIBUTING.md) and report which criteria it meets or fails, with evidence, a verdict and a suggested README line. Use when the user gives a URL and asks whether it qualifies, should be added, or still meets the criteria (including reports of broken or outdated listings).
+description: Check a suggested sign language resource URL against this repo's inclusion criteria (CONTRIBUTING.md) and report which criteria it meets or fails, with evidence, a verdict and a suggested entry for data/resources.toml. Use when the user gives a URL and asks whether it qualifies, should be added, or still meets the criteria (including reports of broken or outdated listings).
 argument-hint: <url>
 ---
 
@@ -8,13 +8,13 @@ argument-hint: <url>
 
 Input: one URL (`$ARGUMENTS`). If none was given, ask for it.
 
-Output: a report in chat (format below). Do not edit README.md or commit anything unless the user asks.
+Output: a report in chat (format below). Do not edit `data/resources.toml` or `README.md`, or commit anything, unless the user asks. README.md is generated from the data file by `python scripts/build.py`.
 
 ## 1. Load the criteria
 
 Read `CONTRIBUTING.md` at the repo root **every time**. Do not use criteria from memory or from this file. That file is the source of truth and may have changed. Judge the site against each numbered criterion there, and against any general rules in it (for example "Resources may be in any language").
 
-Also search `README.md` for the site's domain. This shows whether it is already listed (a duplicate, or a removal check) and which section it would go in.
+Also search `data/resources.toml` for the site's domain. This shows whether it is already listed (a duplicate, or a removal check) and which section it would go in.
 
 ## 2. Gather evidence
 
@@ -62,10 +62,13 @@ Lead with the verdict, then the table, then context.
 - **Already listed?** The duplicate check result and related entries.
 - Risks worth monitoring (single host, unmaintained, partial coverage).
 
-**Suggested README line** (only if the verdict isn't "Don't include"):
-`* [Name](url) - Short description (language notes).` → section: <README section heading>
+**Suggested entry** (only if the verdict isn't "Don't include"), to add under section: <section heading>
+  [[section.resource]]
+  name = "<Name>"
+  url = "<url>"
+  description = "<Short description (language notes).>"
 ```
 
-Match the README's existing style for the suggested line: `* [Name](url) - Description.`, with the description starting with a capital letter and ending with a full stop, and a note when the site isn't in English (e.g. "(mainly in Spanish)."). Name the section it belongs in. Use "Multilingual dictionaries" or "General resources" when no single sign language fits.
+Match the existing entries in `data/resources.toml` for the suggested entry. Add `note = "..."` only for extra information about the name (e.g. `note = "formerly BSL Zone"`, without parentheses). The description starts with a capital letter, ends with a full stop, and mentions the language when the site isn't in English (e.g. "(mainly in Spanish)."). Name the section it belongs in. Use "Multilingual dictionaries" or "General resources" when no single sign language fits.
 
 Keep the report direct: state failures plainly and give a firm recommendation. Say how confident you are when the call is genuinely borderline.

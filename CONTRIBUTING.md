@@ -51,3 +51,5 @@ abbr = "DGS"
 ```
 
 Then run `python scripts/build.py` (Python 3.11 or newer, no packages needed) and commit `data/resources.toml` together with the regenerated `README.md`.
+
+The build checks the data and lists every problem it finds: unknown fields, a URL that is already listed, a link that doesn't start with `https://`, or a description that starts with a lowercase letter or doesn't end with a period. Every pull request runs `python scripts/build.py --check`, which fails if the data has a problem or `README.md` wasn't regenerated. You can run it yourself before you commit.

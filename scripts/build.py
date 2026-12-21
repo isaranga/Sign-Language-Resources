@@ -140,8 +140,9 @@ def _check_url(url: str, where: str, errors: list[str], warnings: list[str]) -> 
 def _check_resource(r: Resource, where: str, errors: list[str]) -> None:
     if "]" in r.name:
         errors.append(f"  {where}: name has a ']', which breaks the Markdown link")
-    if not (r.description[0].isupper() or r.description[0].isdigit()):
-        errors.append(f"  {where}: description must start with a capital letter or a digit")
+    if r.description[0].islower():
+        # Only a starting letter must be a capital: "+3,000 signs." is fine.
+        errors.append(f"  {where}: description must start with a capital letter, not a lowercase one")
     if not r.description.endswith("."):
         errors.append(f"  {where}: description must end with a period")
     if r.note.startswith("(") or r.note.endswith(")"):

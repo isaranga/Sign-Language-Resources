@@ -1,0 +1,108 @@
+"""Tests for the data checks in scripts/build.py. Run: python -m unittest discover -s tests"""
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build  # noqa: E402
+
+GOOD = """
+[[section]]
+name = "British Sign Language"
+abbr = "BSL"
+
+  [[section.resource]]
+  name = "LumoTV"
+  url = "https://lumotv.co.uk/"
+  note = "formerly BSL Zone"
+  description = "TV programmes made in BSL."
+"""
+
+
+def resource(**fields: str) -> str:
+    values = {"name": "Site", "url": "https://example.org/", "description": "Things."} | fields
+    # A JSON string is also a valid TOML basic string.
+    lines = "\n".join(f"  {k} = {json.dumps(v, ensure_ascii=False)}" for k, v in values.items())
+    return f"\n  [[section.resource]]\n{lines}\n"
+
+
+def section(*resources: str, name: str = "German Sign Language", extra: str = "") -> str:
+    return f'\n[[section]]\nname = "{name}"\n{extra}' + "".join(resources or (resource(),))
+
+
+class ValidateTest(unittest.TestCase):
+    def errors(self, text: str) -> str:
+        with self.assertRaises(build.BuildError) as ctx:
+            build.validate(text)
+        return str(ctx.exception)
+
+    def test_good_file_passes(self):
+        sections, warnings = build.validate(GOOD)
+        self.assertEqual(len(sections), 1)
+        self.assertEqual(warnings, [])
+
+    def test_real_data_passes(self):
+        build.validate((build.ROOT / "data" / "resources.toml").read_text(encoding="utf-8"))
+
+    def test_unknown_keys(self):
+        msg = self.errors(GOOD.replace("description =", "descripton ="))
+        self.assertIn("unknown key 'descripton'", msg)
+        self.assertIn("missing 'description'", msg)
+        self.assertIn("unknown key 'abrv'", self.errors(GOOD.replace("abbr =", "abrv =")))
+
+    def test_duplicate_urls(self):
+        text = section(resource(url="https://Example.org/x/"), resource(url="https://example.org/x"), name="A")
+        self.assertIn("already listed under A › Site", self.errors(text))
+
+    def test_url_scheme(self):
+        self.assertIn("must start with https://", self.errors(section(resource(url="ftp://x.org/"))))
+        self.assertIn("must start with https://", self.errors(section(resource(url="example.org"))))
+        self.assertIn("has a space", self.errors(section(resource(url="https://x.org/a b"))))
+        _, warnings = build.validate(section(resource(url="http://x.org/")))
+        self.assertEqual(len(warnings), 1)
+
+    def test_description_format(self):
+        self.assertIn("capital letter", self.errors(section(resource(description="things."))))
+        self.assertIn("end with a period", self.errors(section(resource(description="Things"))))
+
+    def test_note_and_name(self):
+        self.assertIn("note has parentheses", self.errors(section(resource(note="(old)"))))
+        self.assertIn("name has a ']'", self.errors(section(resource(name="A]B"))))
+
+    def test_native_abbr_comma(self):
+        self.assertIn("abbr has a ','", self.errors(section(name="X Sign Language", extra='abbr = "A, B"\n')))
+
+    def test_line_break(self):
+        self.assertIn("line break", self.errors(section(resource(description="Line\none."))))
+
+    def test_duplicate_headings_and_labels(self):
+        self.assertIn("same heading", self.errors(section(name="German Sign Language") + section(name="German Sign Language")))
+        self.assertIn("same filter label", self.errors(section(name="General resources") + section(name="General links")))
+
+    def test_collects_every_error(self):
+        msg = self.errors(section(resource(description="lower"), resource(url="ftp://y.org/")))
+        self.assertIn("capital letter", msg)
+        self.assertIn("end with a period", msg)
+        self.assertIn("must start with https://", msg)
+
+
+class CheckTest(unittest.TestCase):
+    def test_stale_readme_fails_with_diff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data, readme = Path(tmp, "resources.toml"), Path(tmp, "README.md")
+            data.write_text(GOOD, encoding="utf-8")
+            readme.write_text(build.render_readme(build.validate(GOOD)[0]), encoding="utf-8")
+            self.assertEqual(build.check(data, readme), 1)
+
+            data.write_text(GOOD.replace("TV programmes", "Films"), encoding="utf-8")
+            with self.assertRaises(build.BuildError) as ctx:
+                build.check(data, readme)
+            self.assertIn("out of date", str(ctx.exception))
+            self.assertIn("+* [LumoTV]", str(ctx.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -4,12 +4,16 @@ data/resources.toml is the single source of truth for the list of resources.
 README.md is generated from it (with templates/README.template.md) and stays
 committed so GitHub shows the list; the website goes to site/.
 
-Usage: python scripts/build.py [--data data/resources.toml] [--readme README.md] [--out site]
+Usage:
+  python scripts/build.py [--data data/resources.toml] [--readme README.md] [--out site]
+  python scripts/build.py --check   # validate the data and fail if README.md is stale; writes nothing
 """
 
 import argparse
 import datetime as dt
+import difflib
 import html
+import os
 import re
 import subprocess
 import sys
@@ -30,6 +34,9 @@ CRITERIA_URL = f"{REPO_URL}/blob/main/CONTRIBUTING.md"
 
 SECTION_FIELDS = {"name": True, "native": False, "abbr": False}
 RESOURCE_FIELDS = {"name": True, "url": True, "description": True, "note": False}
+# Keys allowed in a table besides its string fields.
+SECTION_KEYS = set(SECTION_FIELDS) | {"resource"}
+RESOURCE_KEYS = set(RESOURCE_FIELDS)
 
 
 @dataclass
@@ -85,10 +92,15 @@ class BuildError(Exception):
     pass
 
 
-def _read_fields(table: object, spec: dict[str, bool], where: str, errors: list[str]) -> dict[str, str]:
+def _read_fields(
+    table: object, spec: dict[str, bool], allowed: set[str], where: str, errors: list[str]
+) -> dict[str, str]:
     if not isinstance(table, dict):
         errors.append(f"  {where}: expected a table")
         return {}
+    for key in table:
+        if key not in allowed:
+            errors.append(f"  {where}: unknown key '{key}' (allowed: {', '.join(sorted(allowed))})")
     values = {}
     for key, required in spec.items():
         if key not in table:
@@ -100,26 +112,71 @@ def _read_fields(table: object, spec: dict[str, bool], where: str, errors: list[
             errors.append(f"  {where}: '{key}' must be a non-empty string")
         elif value != value.strip():
             errors.append(f"  {where}: '{key}' has leading or trailing spaces")
+        elif "\n" in value or "\r" in value:
+            errors.append(f"  {where}: '{key}' has a line break")
         else:
             values[key] = value
     return values
 
 
-def load_data(text: str) -> list[Section]:
+def _url_key(url: str) -> str:
+    """Form of a URL used to spot duplicates: host lowercased, trailing '/' ignored."""
+    parts = urlparse(url)
+    return parts._replace(netloc=parts.netloc.lower()).geturl().rstrip("/")
+
+
+def _check_url(url: str, where: str, errors: list[str], warnings: list[str]) -> None:
+    if any(ch.isspace() for ch in url):
+        errors.append(f"  {where}: url has a space in it")
+        return
+    parts = urlparse(url)
+    if parts.scheme == "http" and parts.netloc:
+        # Allowed for now; fails once the existing http:// links are fixed (Phase 3).
+        warnings.append(f"  {where}: url uses http://, use https:// if the site supports it")
+    elif parts.scheme != "https" or not parts.netloc:
+        errors.append(f"  {where}: url must start with https:// (got '{url}')")
+
+
+def _check_resource(r: Resource, where: str, errors: list[str]) -> None:
+    if "]" in r.name:
+        errors.append(f"  {where}: name has a ']', which breaks the Markdown link")
+    if not r.description[0].isupper():
+        errors.append(f"  {where}: description must start with a capital letter")
+    if not r.description.endswith("."):
+        errors.append(f"  {where}: description must end with a period")
+    if r.note.startswith("(") or r.note.endswith(")"):
+        errors.append(f"  {where}: note has parentheses; leave them out, the build adds them")
+
+
+def _check_section(s: Section, where: str, errors: list[str]) -> None:
+    for key in ("native", "abbr"):
+        if "," in getattr(s, key):
+            errors.append(f"  {where}: {key} has a ',', which breaks the heading's (native, abbr) split")
+
+
+def validate(text: str) -> tuple[list[Section], list[str]]:
+    """Parse and check resources.toml. Returns the sections and any warnings.
+
+    Raises BuildError listing every problem found, not just the first.
+    """
     try:
         data = tomllib.loads(text)
     except tomllib.TOMLDecodeError as exc:
         raise BuildError(f"resources.toml isn't valid TOML: {exc}") from exc
 
     errors: list[str] = []
+    warnings: list[str] = []
     if set(data) != {"section"} or not isinstance(data["section"], list):
         raise BuildError("resources.toml must contain only [[section]] tables at the top level.")
 
     sections: list[Section] = []
+    seen_urls: dict[str, str] = {}
     for i, raw in enumerate(data["section"], start=1):
-        fields = _read_fields(raw, SECTION_FIELDS, f"section {i}", errors)
+        fields = _read_fields(raw, SECTION_FIELDS, SECTION_KEYS, f"section {i}", errors)
         section = Section(**fields) if "name" in fields else None
-        where = f"section {i} ({section.title})" if section else f"section {i}"
+        where = section.title if section else f"section {i}"
+        if section:
+            _check_section(section, where, errors)
         raw_resources = raw.get("resource", []) if isinstance(raw, dict) else []
         if not isinstance(raw_resources, list) or not raw_resources:
             errors.append(f"  {where}: has no [[section.resource]] entries")
@@ -127,15 +184,51 @@ def load_data(text: str) -> list[Section]:
         for j, raw_resource in enumerate(raw_resources, start=1):
             name = raw_resource.get("name") if isinstance(raw_resource, dict) else None
             r_where = f"{where} › {name}" if isinstance(name, str) else f"{where} › resource {j}"
-            r_fields = _read_fields(raw_resource, RESOURCE_FIELDS, r_where, errors)
-            if section and all(k in r_fields for k, req in RESOURCE_FIELDS.items() if req):
-                section.resources.append(Resource(**r_fields))
+            r_fields = _read_fields(raw_resource, RESOURCE_FIELDS, RESOURCE_KEYS, r_where, errors)
+            if "url" in r_fields:
+                url = r_fields["url"]
+                _check_url(url, r_where, errors, warnings)
+                key = _url_key(url)
+                if key in seen_urls:
+                    errors.append(f"  {r_where}: url is already listed under {seen_urls[key]}")
+                else:
+                    seen_urls[key] = r_where
+            if all(k in r_fields for k, req in RESOURCE_FIELDS.items() if req):
+                resource = Resource(**r_fields)
+                _check_resource(resource, r_where, errors)
+                if section:
+                    section.resources.append(resource)
         if section:
             sections.append(section)
 
+    for attr, what in (("title", "heading"), ("slug", "anchor"), ("short_label", "filter label")):
+        seen: dict[str, str] = {}
+        for s in sections:
+            value = getattr(s, attr)
+            if value in seen:
+                errors.append(f"  {s.title}: same {what} '{value}' as {seen[value]}")
+            else:
+                seen[value] = s.title
+
     if errors:
         raise BuildError("Problems in resources.toml:\n" + "\n".join(errors))
+    return sections, warnings
+
+
+def load_data(text: str) -> list[Section]:
+    sections, warnings = validate(text)
+    report_warnings(warnings)
     return sections
+
+
+def report_warnings(warnings: list[str]) -> None:
+    if not warnings:
+        return
+    print("Warnings in resources.toml:\n" + "\n".join(warnings), file=sys.stderr)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # Shown as annotations on the pull request.
+        for w in warnings:
+            print(f"::warning file=data/resources.toml::{w.strip()}")
 
 
 def last_updated(readme: Path) -> dt.date:
@@ -255,17 +348,52 @@ def build(data: Path, readme: Path, out_dir: Path) -> int:
     return sum(len(s.resources) for s in sections)
 
 
+def check(data: Path, readme: Path) -> int:
+    """Validate the data and compare README.md with what the build would write. Writes nothing."""
+    sections = load_data(data.read_text(encoding="utf-8"))
+    expected = render_readme(sections)
+    # Render the site too, so a broken site template fails the check. The date
+    # doesn't matter here, and a shallow CI clone has no history to read it from.
+    render_site(sections, dt.date.today())
+
+    current = readme.read_text(encoding="utf-8") if readme.exists() else ""
+    if current != expected:
+        diff = difflib.unified_diff(
+            current.splitlines(keepends=True),
+            expected.splitlines(keepends=True),
+            fromfile=f"{readme.name} (committed)",
+            tofile=f"{readme.name} (from {data.name})",
+        )
+        raise BuildError(
+            f"{readme.name} is out of date with {data.name}. "
+            "Run `python scripts/build.py` and commit the regenerated README.md.\n\n"
+            + "".join(diff)
+        )
+    return sum(len(s.resources) for s in sections)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, default=ROOT / "data" / "resources.toml")
     parser.add_argument("--readme", type=Path, default=ROOT / "README.md")
     parser.add_argument("--out", type=Path, default=ROOT / "site")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="validate the data and fail if README.md is stale; writes nothing",
+    )
     args = parser.parse_args()
     try:
-        total = build(args.data, args.readme, args.out)
+        if args.check:
+            total = check(args.data, args.readme)
+        else:
+            total = build(args.data, args.readme, args.out)
     except BuildError as exc:
-        sys.exit(f"Build failed.\n{exc}")
-    print(f"Wrote {args.readme} and {args.out / 'index.html'} with {total} resources.")
+        sys.exit(f"{'Check' if args.check else 'Build'} failed.\n{exc}")
+    if args.check:
+        print(f"OK: {total} resources are valid and {args.readme.name} is up to date.")
+    else:
+        print(f"Wrote {args.readme} and {args.out / 'index.html'} with {total} resources.")
 
 
 if __name__ == "__main__":

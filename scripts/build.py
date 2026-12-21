@@ -125,15 +125,12 @@ def _url_key(url: str) -> str:
     return parts._replace(netloc=parts.netloc.lower()).geturl().rstrip("/")
 
 
-def _check_url(url: str, where: str, errors: list[str], warnings: list[str]) -> None:
+def _check_url(url: str, where: str, errors: list[str]) -> None:
     if any(ch.isspace() for ch in url):
         errors.append(f"  {where}: url has a space in it")
         return
     parts = urlparse(url)
-    if parts.scheme == "http" and parts.netloc:
-        # Allowed for now; fails once the existing http:// links are fixed (Phase 3).
-        warnings.append(f"  {where}: url uses http://, use https:// if the site supports it")
-    elif parts.scheme != "https" or not parts.netloc:
+    if parts.scheme != "https" or not parts.netloc:
         errors.append(f"  {where}: url must start with https:// (got '{url}')")
 
 
@@ -188,7 +185,7 @@ def validate(text: str) -> tuple[list[Section], list[str]]:
             r_fields = _read_fields(raw_resource, RESOURCE_FIELDS, RESOURCE_KEYS, r_where, errors)
             if "url" in r_fields:
                 url = r_fields["url"]
-                _check_url(url, r_where, errors, warnings)
+                _check_url(url, r_where, errors)
                 key = _url_key(url)
                 if key in seen_urls:
                     errors.append(f"  {r_where}: url is already listed under {seen_urls[key]}")

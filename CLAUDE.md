@@ -16,7 +16,7 @@ Readers are sign language learners, native signers, interpreters and researchers
 - Use the site's own name for the link text. Extra information about the name goes in parentheses after the link, e.g. `(formerly BSL Zone)`.
 - The description says what the site offers, not what it is called. Don't repeat or translate the name ("The ISL Corpus Project" says nothing).
 - A good description gives: what it offers, a notable feature or its size, and who runs it if that helps trust (a university, a national body). One sentence: long enough to cover those, no longer.
-- Start with a capital letter and end with a period.
+- If the description starts with a letter, capitalise it (starting with a number or symbol, e.g. "+3,000 signs", is fine). End with a period.
 - Only state what you've checked on the live site (sizes, features, who runs it). Don't copy marketing claims.
 - Capitalise "Deaf" for the community and culture ("Deaf culture", "Deaf people").
 

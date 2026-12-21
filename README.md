@@ -1,3 +1,4 @@
+<!-- Generated from data/resources.toml by scripts/build.py. Edit that file instead. -->
 # Sign Language Resources
 
 Welcome to my page on sign languages around the world!

@@ -26,3 +26,28 @@ When suggesting through an issue, include:
 * a short description of what it offers
 * the language of the site, if not English
 * whether significant features require payment or sign-up
+
+## Editing the list
+
+The list lives in [`data/resources.toml`](data/resources.toml). `README.md` and the website are both generated from it, so don't edit `README.md` by hand: your change would be overwritten.
+
+To add a resource, add it under its section, in the order it should appear:
+
+```toml
+  [[section.resource]]
+  name = "LumoTV"                      # the site's own name
+  url = "https://lumotv.co.uk/"
+  note = "formerly BSL Zone"           # optional, shown in parentheses after the name
+  description = "TV programmes made in BSL (dramas, documentaries, entertainment, etc.)."
+```
+
+A new sign language gets a new section. `native` and `abbr` are optional, and the heading is built as `name (native, abbr)`:
+
+```toml
+[[section]]
+name = "German Sign Language"
+native = "Deutsche Gebärdensprache"
+abbr = "DGS"
+```
+
+Then run `python scripts/build.py` (Python 3.11 or newer, no packages needed) and commit `data/resources.toml` together with the regenerated `README.md`.

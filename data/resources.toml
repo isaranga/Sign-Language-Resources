@@ -1,0 +1,327 @@
+# The list of resources. README.md and the website are both generated from this file:
+# edit here, then run `python scripts/build.py`.
+#
+# Sections and resources appear in the order they are written here.
+# See CONTRIBUTING.md for the fields and the inclusion criteria.
+
+[[section]]
+name = "General resources"
+
+  [[section.resource]]
+  name = "The interpreter's friend"
+  url = "https://theinterpretersfriend.com/"
+  description = "Information about sign languages, interpreting, etc."
+
+  [[section.resource]]
+  name = "Cultura Sorda"
+  url = "https://cultura-sorda.org/"
+  description = "Articles and materials about sign languages and the Deaf culture in general (mainly in Spanish)."
+
+  [[section.resource]]
+  name = "Cultura Surda"
+  url = "https://culturasurda.net/"
+  description = "Catalogue of Deaf cultural works from around the world (films, theatre, poetry, songs in sign language, Deaf cafés), with introductory texts on Deaf history and identity (in Portuguese)."
+
+  [[section.resource]]
+  name = "SIGNApuntes"
+  url = "https://signapuntes.foroactivo.com/"
+  description = "Notes about sign languages and related themes. In Spanish."
+
+  [[section.resource]]
+  name = "The Sign Language Dataset Compendium"
+  url = "https://www.sign-lang.uni-hamburg.de/lr/compendium/"
+  description = "University of Hamburg overview of sign language corpora and lexical resources, searchable by language."
+
+  [[section.resource]]
+  name = "Sign Language Processing"
+  url = "https://sign-language-processing.github.io/"
+  description = "Survey of computational research on sign languages (datasets, recognition, translation, notation systems)."
+
+  [[section.resource]]
+  name = "World Association of Sign Language Interpreters (WASLI)"
+  url = "https://wasli.org/"
+  description = "International organisation of sign language interpreters."
+
+  [[section.resource]]
+  name = "SignWriting"
+  url = "https://www.signwriting.org/"
+  description = "Writing system for sign languages, with dictionaries and literature in many sign languages."
+
+[[section]]
+name = "Multilingual dictionaries"
+
+  [[section.resource]]
+  name = "Spread the Sign"
+  url = "https://www.spreadthesign.com"
+  description = "Multilingual video dictionary in several sign languages (mainly European)."
+
+  [[section.resource]]
+  name = "Sématos"
+  url = "https://www.sematos.eu/"
+  description = "Multilingual video dictionary in five sign languages: Catalan (LSC), Spanish (LSE), French (LSF), German (DGS) and International Sign Language (ISL)."
+
+  [[section.resource]]
+  name = "Asian SignBank"
+  url = "http://cslds.org/asiansignbank/"
+  description = "Video dictionary for several Asian sign languages."
+
+[[section]]
+name = "American Sign Language"
+abbr = "ASL"
+
+  [[section.resource]]
+  name = "Signing Savvy"
+  url = "https://signingsavvy.com"
+  description = "Video dictionary."
+
+  [[section.resource]]
+  name = "Handspeak"
+  url = "https://www.handspeak.com/"
+  description = "Dictionary (including a reverse dictionary: look up a sign to find its meaning), lessons, and articles on ASL and Deaf culture."
+
+  [[section.resource]]
+  name = "ASL Signbank"
+  url = "https://aslsignbank.com/"
+  description = "Lexical database of ASL signs (University of Connecticut and Gallaudet University), built for corpus annotation; most signs are publicly browsable."
+
+  [[section.resource]]
+  name = "ASL University (LifePrint)"
+  url = "https://www.lifeprint.com/index.htm"
+  description = "Course and resources about ASL and Deaf culture."
+
+  [[section.resource]]
+  name = "ASL Fingerspelling Practice"
+  url = "https://asl.ms"
+  description = "Receptive fingerspelling practice."
+
+  [[section.resource]]
+  name = "ASL Number Practice"
+  url = "https://asl.bz/"
+  description = "Receptive numbers practice."
+
+  [[section.resource]]
+  name = "Fingerspell.net"
+  url = "https://fingerspell.net/"
+  description = "Receptive fingerspelling practice (flashcards)."
+
+  [[section.resource]]
+  name = "ASL-LEX"
+  url = "https://asl-lex.org/"
+  description = "Interactive visualization of the ASL lexicon as a graph (each node represents a sign, and each edge connects two phonologically related signs)."
+
+[[section]]
+name = "Australian Sign Language"
+abbr = "Auslan"
+
+  [[section.resource]]
+  name = "Auslan SignBank"
+  url = "https://auslan.org.au/"
+  description = "Video dictionary. The site also includes information about Auslan, the Deaf community and its history."
+
+[[section]]
+name = "Brazilian Sign Language"
+native = "Língua Brasileira de Sinais"
+abbr = "Libras"
+
+  [[section.resource]]
+  name = "Dicionário Jurídico de Libras"
+  url = "https://www.tjsc.jus.br/dicionario-juridico-de-libras"
+  description = "Libras videos explaining legal and court terms, each with a short written definition, from the Santa Catarina State Court of Justice (in Portuguese)."
+
+[[section]]
+name = "British Sign Language"
+abbr = "BSL"
+
+  [[section.resource]]
+  name = "SignBSL"
+  url = "https://www.signbsl.com/"
+  description = "Video dictionary."
+
+  [[section.resource]]
+  name = "BSL SignBank"
+  url = "https://bslsignbank.ucl.ac.uk/"
+  description = "Usage-based dictionary based on the BSL Corpus, with regional variants and search by handshape and location (UCL)."
+
+  [[section.resource]]
+  name = "BSL Corpus Project"
+  url = "https://bslcorpusproject.org/"
+  description = "A collection of video clips showing Deaf people using BSL."
+
+  [[section.resource]]
+  name = "BSL Glossaries of Curriculum Terms"
+  url = "https://www.ssc.education.ed.ac.uk/BSL/"
+  description = "BSL glossaries of curriculum terms (astronomy, biology, mathematics, etc.)."
+
+  [[section.resource]]
+  name = "LumoTV"
+  url = "https://lumotv.co.uk/"
+  note = "formerly BSL Zone"
+  description = "TV programmes made in BSL (dramas, documentaries, entertainment, etc.)."
+
+[[section]]
+name = "Costa Rican Sign Language"
+native = "Lengua de señas costarricense"
+abbr = "LESCO"
+
+  [[section.resource]]
+  name = "LESCO (CENAREC)"
+  url = "https://lesco.cenarec.go.cr/"
+  description = "Dictionary, grammar and general information about LESCO (in Spanish)."
+
+[[section]]
+name = "Dutch Sign Language"
+native = "Nederlandse Gebarentaal"
+abbr = "NGT"
+
+  [[section.resource]]
+  name = "Global Signbank"
+  url = "https://signbank.cls.ru.nl/"
+  description = "Lexical database of NGT signs (also hosts datasets for other sign languages), linked to the Corpus NGT."
+
+  [[section.resource]]
+  name = "Corpus NGT"
+  url = "https://corpusngt.nl/"
+  description = "Searchable corpus of NGT conversations and narratives from signers across the Netherlands (in Dutch)."
+
+[[section]]
+name = "Flemish Sign Language"
+native = "Vlaamse Gebarentaal"
+abbr = "VGT"
+
+  [[section.resource]]
+  name = "Corpus VGT"
+  url = "https://www.corpusvgt.be/"
+  description = "Searchable videos of Deaf signers from across Flanders telling stories, discussing topics and describing name signs, filterable by region, age and gender, from Ghent University and KU Leuven (in Dutch; a teacher or researcher login unlocks more videos and annotations)."
+
+[[section]]
+name = "French Sign Language"
+native = "Langue des Signes Française"
+abbr = "LSF"
+
+  [[section.resource]]
+  name = "Wikisign"
+  url = "http://lsf.wikisign.org/wiki/Wikisign:Accueil"
+  description = "Wiki video dictionary (in French) (no longer updated)."
+
+  [[section.resource]]
+  name = "Elix"
+  url = "https://dico.elix-lsf.fr/"
+  description = "Collaborative French/LSF video dictionary with definitions signed in LSF (in French)."
+
+[[section]]
+name = "German Sign Language"
+native = "Deutsche Gebärdensprache"
+abbr = "DGS"
+
+  [[section.resource]]
+  name = "SignDict"
+  url = "https://signdict.org/"
+  description = "Video dictionary, +5,000 signs (in German and English)."
+
+  [[section.resource]]
+  name = "IDGS"
+  url = "https://www.idgs.uni-hamburg.de/en.html"
+  description = "Institute of German Sign Language and Communication of the Deaf, University of Hamburg."
+
+  [[section.resource]]
+  name = "DGS-Korpus"
+  url = "https://www.sign-lang.uni-hamburg.de/dgs-korpus/"
+  description = "The DGS Corpus project (in German and English)."
+
+  [[section.resource]]
+  name = "MEINE DGS"
+  url = "https://www.meine-dgs.de/"
+  description = "Public portal of the DGS Corpus: ~50 hours of conversations and stories in DGS with German subtitles."
+
+  [[section.resource]]
+  name = "Sign2MINT"
+  url = "https://sign2mint.de/"
+  description = "DGS dictionary of technical signs for science, technology, engineering and mathematics (STEM/MINT) (in German)."
+
+[[section]]
+name = "Hungarian Sign Language"
+native = "Magyar jelnyelv"
+
+  [[section.resource]]
+  name = "Hallatlan"
+  url = "https://www.hallatlan.hu/"
+  description = "Video dictionary (3,000+ signs by topic) and weekly news in sign language, by the Hallatlan Foundation; also offers paid A1–C1 courses (in Hungarian)."
+
+[[section]]
+name = "Israeli Sign Language"
+native = "שפת הסימנים הישראלית"
+abbr = 'שס"י'
+
+  [[section.resource]]
+  name = "The Corpus of Israeli Sign Language"
+  url = "https://islcorpus.com/"
+  description = "The ISL Corpus Project."
+
+  [[section.resource]]
+  name = "Sign Language Research Lab"
+  url = "https://signlab.haifa.ac.il/"
+  description = "University of Haifa."
+
+  [[section.resource]]
+  name = "ISL Dictionary"
+  url = "https://isl.danfishgold.com/"
+  description = "Video dictionary of about 2,300 Israeli Sign Language signs, based on the former SELA online dictionary (Hebrew, partial English)."
+
+[[section]]
+name = "Mexican Sign Language"
+native = "Lengua de señas mexicana"
+abbr = "LSM"
+
+  [[section.resource]]
+  name = "Manos con voz"
+  url = "https://libreacceso.org/bibliografia/bibliografias-discapacidad-auditiva/manos-con-voz-diccionario-de-lengua-de-senas-mexicana/"
+  note = "download page for the PDF file"
+  description = "Dictionary of Mexican Sign Language - by CONAPRED (In Spanish)."
+
+[[section]]
+name = "New Zealand Sign Language"
+abbr = "NZSL"
+
+  [[section.resource]]
+  name = "The Online Dictionary of New Zealand Sign Language"
+  url = "https://www.nzsl.nz/"
+  description = "Video dictionary (can be searched by English or Maori keywords)."
+
+  [[section.resource]]
+  name = "TeachSign"
+  url = "https://www.teachsign.org.nz/learners/learning-resources/"
+  description = "Portal of resources for NZSL learners."
+
+[[section]]
+name = "Singapore Sign Language"
+abbr = "SgSL"
+
+  [[section.resource]]
+  name = "SgSL Sign Bank"
+  url = "https://blogs.ntu.edu.sg/sgslsignbank/"
+  description = "Dictionary of over 1,600 signs, each shown as an animated GIF with a written description of handshape, orientation and location (Nanyang Technological University and the Singapore Association for the Deaf)."
+
+[[section]]
+name = "Spanish Sign Language"
+native = "Lengua de signos española"
+abbr = "LSE"
+
+  [[section.resource]]
+  name = "CNLSE (Centro de Normalización Lingüística de la Lengua de Signos Española)"
+  url = "https://cnlse.es/en?set_language=en"
+  description = "Centre for the Language Normalization of the Spanish Sign Language (In Spanish, LSE, English and International Sign)."
+
+[[section]]
+name = "Swedish Sign Language"
+native = "Svenskt teckenspråk"
+abbr = "STS"
+
+  [[section.resource]]
+  name = "Svenskt teckenspråkslexikon"
+  url = "https://teckensprakslexikon.su.se/"
+  description = "Video dictionary by Stockholm University, searchable by word, handshape, location and topic (in Swedish)."
+
+  [[section.resource]]
+  name = "STS-korpus"
+  url = "https://teckensprakskorpus.su.se"
+  description = "Searchable, annotated corpus of Swedish Sign Language (Stockholm University) (in Swedish)."

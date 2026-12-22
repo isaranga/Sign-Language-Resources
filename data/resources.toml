@@ -18,36 +18,43 @@ name = "General resources"
   name = "Cultura Sorda"
   url = "https://cultura-sorda.org/"
   description = "Articles and materials about sign languages and the Deaf culture in general (mainly in Spanish)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Cultura Surda"
   url = "https://culturasurda.net/"
   description = "Catalogue of Deaf cultural works from around the world (films, theatre, poetry, songs in sign language, Deaf cafés), with introductory texts on Deaf history and identity (in Portuguese)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "SIGNApuntes"
   url = "https://signapuntes.foroactivo.com/"
   description = "Notes about sign languages and related themes. In Spanish."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "The Sign Language Dataset Compendium"
   url = "https://www.sign-lang.uni-hamburg.de/lr/compendium/"
   description = "University of Hamburg overview of sign language corpora and lexical resources, searchable by language."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Sign Language Processing"
   url = "https://sign-language-processing.github.io/"
   description = "Survey of computational research on sign languages (datasets, recognition, translation, notation systems)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "World Association of Sign Language Interpreters (WASLI)"
   url = "https://wasli.org/"
   description = "International organisation of sign language interpreters."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "SignWriting"
   url = "https://www.signwriting.org/"
   description = "Writing system for sign languages, with dictionaries and literature in many sign languages."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Multilingual dictionaries"
@@ -56,16 +63,19 @@ name = "Multilingual dictionaries"
   name = "Spread the Sign"
   url = "https://www.spreadthesign.com"
   description = "Multilingual video dictionary in several sign languages (mainly European)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Sématos"
   url = "https://www.sematos.eu/"
   description = "Multilingual video dictionary in five sign languages: Catalan (LSC), Spanish (LSE), French (LSF), German (DGS) and International Sign Language (ISL)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Asian SignBank"
   url = "https://cslds.org/asiansignbank/"
   description = "Video dictionary for several Asian sign languages."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "American Sign Language"
@@ -75,41 +85,49 @@ abbr = "ASL"
   name = "Signing Savvy"
   url = "https://signingsavvy.com"
   description = "Video dictionary."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Handspeak"
   url = "https://www.handspeak.com/"
   description = "Dictionary (including a reverse dictionary: look up a sign to find its meaning), lessons, and articles on ASL and Deaf culture."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL Signbank"
   url = "https://aslsignbank.com/"
   description = "Lexical database of ASL signs (University of Connecticut and Gallaudet University), built for corpus annotation; most signs are publicly browsable."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL University (LifePrint)"
   url = "https://www.lifeprint.com/index.htm"
   description = "Course and resources about ASL and Deaf culture."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL Fingerspelling Practice"
   url = "https://asl.ms"
   description = "Receptive fingerspelling practice."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL Number Practice"
   url = "https://asl.bz/"
   description = "Receptive numbers practice."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Fingerspell.net"
   url = "https://fingerspell.net/"
   description = "Receptive fingerspelling practice (flashcards)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL-LEX"
   url = "https://asl-lex.org/"
   description = "Interactive visualization of the ASL lexicon as a graph (each node represents a sign, and each edge connects two phonologically related signs)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Australian Sign Language"
@@ -119,6 +137,7 @@ abbr = "Auslan"
   name = "Auslan SignBank"
   url = "https://auslan.org.au/"
   description = "Video dictionary. The site also includes information about Auslan, the Deaf community and its history."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Brazilian Sign Language"
@@ -129,6 +148,7 @@ abbr = "Libras"
   name = "Dicionário Jurídico de Libras"
   url = "https://www.tjsc.jus.br/dicionario-juridico-de-libras"
   description = "Libras videos explaining legal and court terms, each with a short written definition, from the Santa Catarina State Court of Justice (in Portuguese)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "British Sign Language"
@@ -138,27 +158,32 @@ abbr = "BSL"
   name = "SignBSL"
   url = "https://www.signbsl.com/"
   description = "Video dictionary."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "BSL SignBank"
   url = "https://bslsignbank.ucl.ac.uk/"
   description = "Usage-based dictionary based on the BSL Corpus, with regional variants and search by handshape and location (UCL)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "BSL Corpus Project"
   url = "https://bslcorpusproject.org/"
   description = "A collection of video clips showing Deaf people using BSL."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "BSL Glossaries of Curriculum Terms"
   url = "https://www.ssc.education.ed.ac.uk/BSL/"
   description = "BSL glossaries of curriculum terms (astronomy, biology, mathematics, etc.)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "LumoTV"
   url = "https://lumotv.co.uk/"
   note = "formerly BSL Zone"
   description = "TV programmes made in BSL (dramas, documentaries, entertainment, etc.)."
+  last_reviewed = 2026-12-22
 
 # Hidden on 2026-12-22: the site shows "Account Suspended" from its hosting
 # provider. This is the only resource in the section, so the whole section is
@@ -182,11 +207,13 @@ abbr = "NGT"
   name = "Global Signbank"
   url = "https://signbank.cls.ru.nl/"
   description = "Lexical database of NGT signs (also hosts datasets for other sign languages), linked to the Corpus NGT."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Corpus NGT"
   url = "https://corpusngt.nl/"
   description = "Searchable corpus of NGT conversations and narratives from signers across the Netherlands (in Dutch)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Flemish Sign Language"
@@ -197,6 +224,7 @@ abbr = "VGT"
   name = "Corpus VGT"
   url = "https://www.corpusvgt.be/"
   description = "Searchable videos of Deaf signers from across Flanders telling stories, discussing topics and describing name signs, filterable by region, age and gender, from Ghent University and KU Leuven (in Dutch; a teacher or researcher login unlocks more videos and annotations)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "French Sign Language"
@@ -207,11 +235,13 @@ abbr = "LSF"
   name = "Wikisign"
   url = "https://lsf.wikisign.org/wiki/Wikisign:Accueil"
   description = "Wiki video dictionary (in French) (no longer updated)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Elix"
   url = "https://dico.elix-lsf.fr/"
   description = "Collaborative French/LSF video dictionary with definitions signed in LSF (in French)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "German Sign Language"
@@ -222,26 +252,31 @@ abbr = "DGS"
   name = "SignDict"
   url = "https://signdict.org/"
   description = "Video dictionary, +5,000 signs (in German and English)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "IDGS"
   url = "https://www.idgs.uni-hamburg.de/en.html"
   description = "Institute of German Sign Language and Communication of the Deaf, University of Hamburg."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "DGS-Korpus"
   url = "https://www.sign-lang.uni-hamburg.de/dgs-korpus/"
   description = "Long-term project (2009–2027) of the Academy of Sciences in Hamburg documenting everyday DGS across Germany, with access to the public corpus (MEINE DGS, including annotated versions) and a corpus-based DGS–German dictionary (in German and English)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "MEINE DGS"
   url = "https://www.meine-dgs.de/"
   description = "Public portal of the DGS Corpus: ~50 hours of conversations and stories in DGS with German subtitles."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Sign2MINT"
   url = "https://sign2mint.de/"
   description = "DGS dictionary of technical signs for science, technology, engineering and mathematics (STEM/MINT) (in German)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Hungarian Sign Language"
@@ -251,6 +286,7 @@ native = "Magyar jelnyelv"
   name = "Hallatlan"
   url = "https://www.hallatlan.hu/"
   description = "Video dictionary (3,000+ signs by topic) and weekly news in sign language, by the Hallatlan Foundation; also offers paid A1–C1 courses (in Hungarian)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Israeli Sign Language"
@@ -261,16 +297,19 @@ abbr = 'שס"י'
   name = "The Corpus of Israeli Sign Language"
   url = "https://islcorpus.com/"
   description = "Videos of 120 Deaf signers from four regions of Israel in conversations, stories and picture-naming tasks, with written descriptions of the signing, from Bar-Ilan University (in English, Hebrew and Arabic; free registration to see all data)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Sign Language Research Lab"
   url = "https://signlab.haifa.ac.il/"
   description = "University of Haifa research group studying Israeli Sign Language, Al-Sayyid Bedouin Sign Language and other village sign languages in Israel, with short summaries of each project."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ISL Dictionary"
   url = "https://isl.danfishgold.com/"
   description = "Video dictionary of about 2,300 Israeli Sign Language signs, based on the former SELA online dictionary (Hebrew, partial English)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Mexican Sign Language"
@@ -282,6 +321,7 @@ abbr = "LSM"
   url = "https://libreacceso.org/bibliografia/bibliografias-discapacidad-auditiva/manos-con-voz-diccionario-de-lengua-de-senas-mexicana/"
   note = "download page for the PDF file"
   description = "Dictionary of Mexican Sign Language - by CONAPRED (In Spanish)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "New Zealand Sign Language"
@@ -291,11 +331,13 @@ abbr = "NZSL"
   name = "The Online Dictionary of New Zealand Sign Language"
   url = "https://www.nzsl.nz/"
   description = "Video dictionary (can be searched by English or Maori keywords)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "TeachSign"
   url = "https://www.teachsign.org.nz/learners/learning-resources/"
   description = "Portal of resources for NZSL learners."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Singapore Sign Language"
@@ -305,6 +347,7 @@ abbr = "SgSL"
   name = "SgSL Sign Bank"
   url = "https://blogs.ntu.edu.sg/sgslsignbank/"
   description = "Dictionary of over 1,600 signs, each shown as an animated GIF with a written description of handshape, orientation and location (Nanyang Technological University and the Singapore Association for the Deaf)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Spanish Sign Language"
@@ -315,6 +358,7 @@ abbr = "LSE"
   name = "CNLSE (Centro de Normalización Lingüística de la Lengua de Signos Española)"
   url = "https://cnlse.es/en?set_language=en"
   description = "Spanish state body for LSE, with a virtual library on sign language and the Deaf community, an LSE grammar illustrated with corpus examples (GramLSE), the LSE corpus (CORLSE) and answers to language questions (in Spanish, LSE, English and International Sign)."
+  last_reviewed = 2026-12-22
 
 [[section]]
 name = "Swedish Sign Language"
@@ -325,8 +369,10 @@ abbr = "STS"
   name = "Svenskt teckenspråkslexikon"
   url = "https://teckensprakslexikon.su.se/"
   description = "Video dictionary by Stockholm University, searchable by word, handshape, location and topic (in Swedish)."
+  last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "STS-korpus"
   url = "https://teckensprakskorpus.su.se"
   description = "Searchable, annotated corpus of Swedish Sign Language (Stockholm University) (in Swedish)."
+  last_reviewed = 2026-12-22

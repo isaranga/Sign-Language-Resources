@@ -34,9 +34,11 @@ CRITERIA_URL = f"{REPO_URL}/blob/main/CONTRIBUTING.md"
 
 SECTION_FIELDS = {"name": True, "native": False, "abbr": False}
 RESOURCE_FIELDS = {"name": True, "url": True, "description": True, "note": False}
+# Date fields, written as TOML dates without quotes: last_reviewed = 2026-12-22.
+RESOURCE_DATE_FIELDS = {"last_reviewed": False}
 # Keys allowed in a table besides its string fields.
 SECTION_KEYS = set(SECTION_FIELDS) | {"resource"}
-RESOURCE_KEYS = set(RESOURCE_FIELDS)
+RESOURCE_KEYS = set(RESOURCE_FIELDS) | set(RESOURCE_DATE_FIELDS)
 
 
 @dataclass
@@ -45,6 +47,7 @@ class Resource:
     url: str
     description: str
     note: str = ""  # stored without parentheses, e.g. "formerly BSL Zone"
+    last_reviewed: dt.date | None = None  # when someone last checked the link and its entry
 
     @property
     def domain(self) -> str:
@@ -119,6 +122,28 @@ def _read_fields(
     return values
 
 
+def _read_dates(
+    table: dict, spec: dict[str, bool], where: str, errors: list[str]
+) -> dict[str, dt.date]:
+    values = {}
+    # A day of slack, so a date written in a time zone ahead of the checker's still passes.
+    latest = dt.date.today() + dt.timedelta(days=1)
+    for key, required in spec.items():
+        if key not in table:
+            if required:
+                errors.append(f"  {where}: missing '{key}'")
+            continue
+        value = table[key]
+        # A TOML date-time is also a dt.date (subclass), so rule it out explicitly.
+        if not isinstance(value, dt.date) or isinstance(value, dt.datetime):
+            errors.append(f"  {where}: '{key}' must be a date like 2026-12-22, written without quotes")
+        elif value > latest:
+            errors.append(f"  {where}: '{key}' is in the future ({value.isoformat()})")
+        else:
+            values[key] = value
+    return values
+
+
 def _url_key(url: str) -> str:
     """Form of a URL used to spot duplicates: host lowercased, trailing '/' ignored."""
     parts = urlparse(url)
@@ -183,6 +208,11 @@ def validate(text: str) -> tuple[list[Section], list[str]]:
             name = raw_resource.get("name") if isinstance(raw_resource, dict) else None
             r_where = f"{where} › {name}" if isinstance(name, str) else f"{where} › resource {j}"
             r_fields = _read_fields(raw_resource, RESOURCE_FIELDS, RESOURCE_KEYS, r_where, errors)
+            r_dates = (
+                _read_dates(raw_resource, RESOURCE_DATE_FIELDS, r_where, errors)
+                if isinstance(raw_resource, dict)
+                else {}
+            )
             if "url" in r_fields:
                 url = r_fields["url"]
                 _check_url(url, r_where, errors)
@@ -192,7 +222,7 @@ def validate(text: str) -> tuple[list[Section], list[str]]:
                 else:
                     seen_urls[key] = r_where
             if all(k in r_fields for k, req in RESOURCE_FIELDS.items() if req):
-                resource = Resource(**r_fields)
+                resource = Resource(**r_fields, **r_dates)
                 _check_resource(resource, r_where, errors)
                 if section:
                     section.resources.append(resource)

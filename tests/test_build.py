@@ -1,5 +1,6 @@
 """Tests for the data checks in scripts/build.py. Run: python -m unittest discover -s tests"""
 
+import datetime as dt
 import json
 import sys
 import tempfile
@@ -22,10 +23,16 @@ abbr = "BSL"
 """
 
 
-def resource(**fields: str) -> str:
-    values = {"name": "Site", "url": "https://example.org/", "description": "Things."} | fields
+def toml_value(value: object) -> str:
+    if isinstance(value, (dt.date, dt.datetime)):
+        return value.isoformat()  # a TOML date or date-time, without quotes
     # A JSON string is also a valid TOML basic string.
-    lines = "\n".join(f"  {k} = {json.dumps(v, ensure_ascii=False)}" for k, v in values.items())
+    return json.dumps(value, ensure_ascii=False)
+
+
+def resource(**fields: object) -> str:
+    values = {"name": "Site", "url": "https://example.org/", "description": "Things."} | fields
+    lines = "\n".join(f"  {k} = {toml_value(v)}" for k, v in values.items())
     return f"\n  [[section.resource]]\n{lines}\n"
 
 
@@ -73,6 +80,13 @@ class ValidateTest(unittest.TestCase):
 
     def test_native_abbr_comma(self):
         self.assertIn("abbr has a ','", self.errors(section(name="X Sign Language", extra='abbr = "A, B"\n')))
+
+    def test_last_reviewed(self):
+        sections, _ = build.validate(section(resource(last_reviewed=dt.date(2026, 12, 22))))
+        self.assertEqual(sections[0].resources[0].last_reviewed, dt.date(2026, 12, 22))
+        self.assertIn("must be a date", self.errors(section(resource(last_reviewed="2026-12-22"))))
+        self.assertIn("must be a date", self.errors(section(resource(last_reviewed=dt.datetime(2026, 12, 22, 10)))))
+        self.assertIn("in the future", self.errors(section(resource(last_reviewed=dt.date(2999, 1, 1)))))
 
     def test_line_break(self):
         self.assertIn("line break", self.errors(section(resource(description="Line\none."))))

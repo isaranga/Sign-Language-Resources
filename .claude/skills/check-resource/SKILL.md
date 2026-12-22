@@ -67,6 +67,7 @@ Lead with the verdict, then the table, then context.
   name = "<Name>"
   url = "<url>"
   description = "<Short description (language notes).>"
+  last_reviewed = <today's date, YYYY-MM-DD, without quotes>
 ```
 
 Match the existing entries in `data/resources.toml` for the suggested entry. Add `note = "..."` only for extra information about the name (e.g. `note = "formerly BSL Zone"`, without parentheses). The description starts with a capital letter, ends with a full stop, and mentions the language when the site isn't in English (e.g. "(mainly in Spanish)."). Name the section it belongs in. Use "Multilingual dictionaries" or "General resources" when no single sign language fits.

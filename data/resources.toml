@@ -7,10 +7,12 @@
 [[section]]
 name = "General resources"
 
-  [[section.resource]]
-  name = "The interpreter's friend"
-  url = "https://theinterpretersfriend.com/"
-  description = "Information about sign languages, interpreting, etc."
+  # Hidden on 2026-12-22: the domain now also hosts unrelated spam posts and links
+  # (it looks like it changed owners). Uncomment if the original site comes back.
+  # [[section.resource]]
+  # name = "The interpreter's friend"
+  # url = "https://theinterpretersfriend.com/"
+  # description = "Information about sign languages, interpreting, etc."
 
   [[section.resource]]
   name = "Cultura Sorda"
@@ -158,15 +160,18 @@ abbr = "BSL"
   note = "formerly BSL Zone"
   description = "TV programmes made in BSL (dramas, documentaries, entertainment, etc.)."
 
-[[section]]
-name = "Costa Rican Sign Language"
-native = "Lengua de señas costarricense"
-abbr = "LESCO"
-
-  [[section.resource]]
-  name = "LESCO (CENAREC)"
-  url = "https://lesco.cenarec.go.cr/"
-  description = "Dictionary, grammar and general information about LESCO (in Spanish)."
+# Hidden on 2026-12-22: the site shows "Account Suspended" from its hosting
+# provider. This is the only resource in the section, so the whole section is
+# commented out. Uncomment it when the site is back.
+# [[section]]
+# name = "Costa Rican Sign Language"
+# native = "Lengua de señas costarricense"
+# abbr = "LESCO"
+#
+#   [[section.resource]]
+#   name = "LESCO (CENAREC)"
+#   url = "https://lesco.cenarec.go.cr/"
+#   description = "Dictionary, grammar and general information about LESCO (in Spanish)."
 
 [[section]]
 name = "Dutch Sign Language"

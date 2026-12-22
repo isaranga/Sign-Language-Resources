@@ -16,7 +16,6 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [Australian Sign Language (Auslan)](#australian-sign-language-auslan)
 * [Brazilian Sign Language (Língua Brasileira de Sinais, Libras)](#brazilian-sign-language-língua-brasileira-de-sinais-libras)
 * [British Sign Language (BSL)](#british-sign-language-bsl)
-* [Costa Rican Sign Language (Lengua de señas costarricense, LESCO)](#costa-rican-sign-language-lengua-de-señas-costarricense-lesco)
 * [Dutch Sign Language (Nederlandse Gebarentaal, NGT)](#dutch-sign-language-nederlandse-gebarentaal-ngt)
 * [Flemish Sign Language (Vlaamse Gebarentaal, VGT)](#flemish-sign-language-vlaamse-gebarentaal-vgt)
 * [French Sign Language (Langue des Signes Française, LSF)](#french-sign-language-langue-des-signes-française-lsf)
@@ -30,7 +29,6 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [Swedish Sign Language (Svenskt teckenspråk, STS)](#swedish-sign-language-svenskt-teckenspråk-sts)
 
 ## General resources
-* [The interpreter's friend](https://theinterpretersfriend.com/) - Information about sign languages, interpreting, etc.
 * [Cultura Sorda](https://cultura-sorda.org/) - Articles and materials about sign languages and the Deaf culture in general (mainly in Spanish).
 * [Cultura Surda](https://culturasurda.net/) - Catalogue of Deaf cultural works from around the world (films, theatre, poetry, songs in sign language, Deaf cafés), with introductory texts on Deaf history and identity (in Portuguese).
 * [SIGNApuntes](https://signapuntes.foroactivo.com/) - Notes about sign languages and related themes. In Spanish.
@@ -66,9 +64,6 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [BSL Corpus Project](https://bslcorpusproject.org/) - A collection of video clips showing Deaf people using BSL.
 * [BSL Glossaries of Curriculum Terms](https://www.ssc.education.ed.ac.uk/BSL/) - BSL glossaries of curriculum terms (astronomy, biology, mathematics, etc.).
 * [LumoTV](https://lumotv.co.uk/) (formerly BSL Zone) - TV programmes made in BSL (dramas, documentaries, entertainment, etc.).
-
-## Costa Rican Sign Language (Lengua de señas costarricense, LESCO)
-* [LESCO (CENAREC)](https://lesco.cenarec.go.cr/) - Dictionary, grammar and general information about LESCO (in Spanish).
 
 ## Dutch Sign Language (Nederlandse Gebarentaal, NGT)
 * [Global Signbank](https://signbank.cls.ru.nl/) - Lexical database of NGT signs (also hosts datasets for other sign languages), linked to the Corpus NGT.

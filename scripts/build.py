@@ -35,7 +35,7 @@ CRITERIA_URL = f"{REPO_URL}/blob/main/CONTRIBUTING.md"
 SECTION_FIELDS = {"name": True, "native": False, "abbr": False}
 RESOURCE_FIELDS = {"name": True, "url": True, "description": True, "note": False}
 # Date fields, written as TOML dates without quotes: last_reviewed = 2026-12-22.
-RESOURCE_DATE_FIELDS = {"last_reviewed": False}
+RESOURCE_DATE_FIELDS = {"last_reviewed": True}
 # Keys allowed in a table besides its string fields.
 SECTION_KEYS = set(SECTION_FIELDS) | {"resource"}
 RESOURCE_KEYS = set(RESOURCE_FIELDS) | set(RESOURCE_DATE_FIELDS)
@@ -47,7 +47,7 @@ class Resource:
     url: str
     description: str
     note: str = ""  # stored without parentheses, e.g. "formerly BSL Zone"
-    last_reviewed: dt.date | None = None  # when someone last checked the link and its entry
+    last_reviewed: dt.date | None = None  # when someone last checked the link and its entry (required in the data)
 
     @property
     def domain(self) -> str:

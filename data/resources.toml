@@ -243,6 +243,12 @@ abbr = "LSF"
   description = "Collaborative French/LSF video dictionary with definitions signed in LSF (in French)."
   last_reviewed = 2026-12-22
 
+  [[section.resource]]
+  name = "Commentcasesigne"
+  url = "https://commentcasesigne.fr/"
+  description = "Visual dictionary searchable by picture or word, with sign videos and simple definitions for +2,000 entries, plus printable sign sheets, flashcards and games (in French)."
+  last_reviewed = 2026-12-27
+
 [[section]]
 name = "German Sign Language"
 native = "Deutsche Gebärdensprache"

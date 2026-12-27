@@ -75,6 +75,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 ## French Sign Language (Langue des Signes Française, LSF)
 * [Wikisign](https://lsf.wikisign.org/wiki/Wikisign:Accueil) - Wiki video dictionary (in French) (no longer updated).
 * [Elix](https://dico.elix-lsf.fr/) - Collaborative French/LSF video dictionary with definitions signed in LSF (in French).
+* [Commentcasesigne](https://commentcasesigne.fr/) - Visual dictionary searchable by picture or word, with sign videos and simple definitions for +2,000 entries, plus printable sign sheets, flashcards and games (in French).
 
 ## German Sign Language (Deutsche Gebärdensprache, DGS)
 * [SignDict](https://signdict.org/) - Video dictionary, +5,000 signs (in German and English).

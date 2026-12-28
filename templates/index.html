@@ -162,14 +162,14 @@
       var filter = "all";
 
       function apply() {
-        var terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        var terms = input.value.toLowerCase().normalize().trim().split(/\s+/).filter(Boolean);
         var anyVisible = false;
         sections.forEach(function (sec) {
           var inFilter = filter === "all" || sec.dataset.section === filter;
           var title = sec.querySelector("h2").textContent.toLowerCase();
           var shown = 0;
           sec.querySelectorAll(".card").forEach(function (card) {
-            var hay = card.dataset.search + " " + title;
+            var hay = (card.dataset.search + " " + title).normalize();
             var ok = inFilter && terms.every(function (t) { return hay.indexOf(t) !== -1; });
             card.hidden = !ok;
             if (ok) shown++;

@@ -14,6 +14,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [Multilingual dictionaries](#multilingual-dictionaries)
 * [American Sign Language (ASL)](#american-sign-language-asl)
 * [Australian Sign Language (Auslan)](#australian-sign-language-auslan)
+* [Azerbaijani Sign Language (Azərbaycan İşarət Dili)](#azerbaijani-sign-language-azərbaycan-i̇şarət-dili)
 * [Brazilian Sign Language (Língua Brasileira de Sinais, Libras)](#brazilian-sign-language-língua-brasileira-de-sinais-libras)
 * [British Sign Language (BSL)](#british-sign-language-bsl)
 * [Dutch Sign Language (Nederlandse Gebarentaal, NGT)](#dutch-sign-language-nederlandse-gebarentaal-ngt)
@@ -54,6 +55,9 @@ I hope you find these resources useful. If you know of any useful links that I'v
 
 ## Australian Sign Language (Auslan)
 * [Auslan SignBank](https://auslan.org.au/) - Video dictionary. The site also includes information about Auslan, the Deaf community and its history.
+
+## Azerbaijani Sign Language (Azərbaycan İşarət Dili)
+* [Jestdili.az](https://www.jestdili.az/az) - Video dictionary with over 2,700 words and 500 example sentences, plus a tool to compare some signs with International Sign, by a Deaf support organisation (mainly in Azerbaijani).
 
 ## Brazilian Sign Language (Língua Brasileira de Sinais, Libras)
 * [Dicionário Jurídico de Libras](https://www.tjsc.jus.br/dicionario-juridico-de-libras) - Libras videos explaining legal and court terms, each with a short written definition, from the Santa Catarina State Court of Justice (in Portuguese).

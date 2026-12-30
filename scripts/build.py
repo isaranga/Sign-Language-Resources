@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 import tomllib
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlparse
@@ -80,7 +81,9 @@ class Section:
     @property
     def github_anchor(self) -> str:
         """The anchor GitHub gives this heading in README.md."""
-        return re.sub(r"[^\w\- ]", "", self.title.lower()).replace(" ", "-")
+        # GitHub keeps combining marks, which \w doesn't match: "İ" lowercases to "i" plus a combining dot.
+        kept = (c for c in self.title.lower() if re.match(r"[\w\- ]", c) or unicodedata.category(c).startswith("M"))
+        return "".join(kept).replace(" ", "-")
 
     @property
     def short_label(self) -> str:

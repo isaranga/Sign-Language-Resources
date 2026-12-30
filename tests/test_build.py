@@ -110,6 +110,16 @@ class ValidateTest(unittest.TestCase):
         self.assertIn("must start with https://", msg)
 
 
+class AnchorTest(unittest.TestCase):
+    def test_github_anchor(self):
+        german = build.Section("German Sign Language", "Deutsche Gebärdensprache", "DGS")
+        self.assertEqual(german.github_anchor, "german-sign-language-deutsche-gebärdensprache-dgs")
+
+    def test_github_anchor_keeps_combining_marks(self):
+        azerbaijani = build.Section("Azerbaijani Sign Language", "Azərbaycan İşarət Dili")
+        self.assertEqual(azerbaijani.github_anchor, "azerbaijani-sign-language-azərbaycan-i\u0307şarət-dili")
+
+
 class CheckTest(unittest.TestCase):
     def test_stale_readme_fails_with_diff(self):
         with tempfile.TemporaryDirectory() as tmp:

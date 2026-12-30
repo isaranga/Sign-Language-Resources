@@ -294,6 +294,12 @@ abbr = "DGS"
   description = "DGS dictionary of technical signs for science, technology, engineering and mathematics (STEM/MINT) (in German)."
   last_reviewed = 2026-12-22
 
+  [[section.resource]]
+  name = "Sign4All"
+  url = "https://www.sign4all.info/sgo/"
+  description = "Video dictionary of +15,000 technical and job-related signs (health, trades, IT, aviation, science, etc.), searchable by word, sign form or occupational field, from a project funded by the German Federal Ministry of Labour and Social Affairs (in German)."
+  last_reviewed = 2026-12-30
+
 [[section]]
 name = "Hungarian Sign Language"
 native = "Magyar jelnyelv"

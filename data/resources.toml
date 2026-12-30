@@ -140,6 +140,16 @@ abbr = "Auslan"
   last_reviewed = 2026-12-22
 
 [[section]]
+name = "Azerbaijani Sign Language"
+native = "Azərbaycan İşarət Dili"
+
+  [[section.resource]]
+  name = "Jestdili.az"
+  url = "https://www.jestdili.az/az"
+  description = "Video dictionary with over 2,700 words and 500 example sentences, plus a tool to compare some signs with International Sign, by a Deaf support organisation (mainly in Azerbaijani)."
+  last_reviewed = 2026-12-30
+
+[[section]]
 name = "Brazilian Sign Language"
 native = "Língua Brasileira de Sinais"
 abbr = "Libras"

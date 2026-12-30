@@ -87,6 +87,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [DGS-Korpus](https://www.sign-lang.uni-hamburg.de/dgs-korpus/) - Long-term project (2009–2027) of the Academy of Sciences in Hamburg documenting everyday DGS across Germany, with access to the public corpus (MEINE DGS, including annotated versions) and a corpus-based DGS–German dictionary (in German and English).
 * [MEINE DGS](https://www.meine-dgs.de/) - Public portal of the DGS Corpus: ~50 hours of conversations and stories in DGS with German subtitles.
 * [Sign2MINT](https://sign2mint.de/) - DGS dictionary of technical signs for science, technology, engineering and mathematics (STEM/MINT) (in German).
+* [Sign4All](https://www.sign4all.info/sgo/) - Video dictionary of +15,000 technical and job-related signs (health, trades, IT, aviation, science, etc.), searchable by word, sign form or occupational field, from a project funded by the German Federal Ministry of Labour and Social Affairs (in German).
 
 ## Hungarian Sign Language (Magyar jelnyelv)
 * [Hallatlan](https://www.hallatlan.hu/) - Video dictionary (3,000+ signs by topic) and weekly news in sign language, by the Hallatlan Foundation; also offers paid A1–C1 courses (in Hungarian).

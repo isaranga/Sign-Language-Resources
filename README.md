@@ -14,7 +14,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 * [Multilingual dictionaries](#multilingual-dictionaries)
 * [American Sign Language (ASL)](#american-sign-language-asl)
 * [Australian Sign Language (Auslan)](#australian-sign-language-auslan)
-* [Azerbaijani Sign Language (Azərbaycan İşarət Dili)](#azerbaijani-sign-language-azərbaycan-işarət-dili)
+* [Azerbaijani Sign Language (Azərbaycan İşarət Dili)](#azerbaijani-sign-language-azərbaycan-i̇şarət-dili)
 * [Brazilian Sign Language (Língua Brasileira de Sinais, Libras)](#brazilian-sign-language-língua-brasileira-de-sinais-libras)
 * [British Sign Language (BSL)](#british-sign-language-bsl)
 * [Dutch Sign Language (Nederlandse Gebarentaal, NGT)](#dutch-sign-language-nederlandse-gebarentaal-ngt)

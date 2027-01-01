@@ -429,6 +429,13 @@ abbr = "LSE"
   types = ["organisation", "research"]
   last_reviewed = 2026-12-22
 
+  [[section.resource]]
+  name = "CORLSE (Corpus de la Lengua de Signos Española)"
+  url = "https://www.corpuslse.es/"
+  description = "Videos of 122 sessions with pairs of Deaf signers from 11 regions of Spain telling stories, debating and describing pictures, filterable by age, region and task, plus a video glossary of mostly linguistic terms, from the state body CNLSE (in Spanish; annotations only for accredited researchers and teachers)."
+  types = ["corpus", "dictionary"]
+  last_reviewed = 2027-01-01
+
 [[section]]
 name = "Swedish Sign Language"
 native = "Svenskt teckenspråk"

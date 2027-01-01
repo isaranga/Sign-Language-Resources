@@ -37,9 +37,13 @@ SECTION_FIELDS = {"name": True, "native": False, "abbr": False}
 RESOURCE_FIELDS = {"name": True, "url": True, "description": True, "note": False}
 # Date fields, written as TOML dates without quotes: last_reviewed = 2026-12-22.
 RESOURCE_DATE_FIELDS = {"last_reviewed": True}
+# What kind of resource an entry is: `types = ["dictionary", "course"]`. Only these
+# values are accepted, so a typo fails the check instead of making a new tag on the
+# website. The site lists the type tags in this order.
+RESOURCE_TYPES = ("articles", "corpus", "course", "dictionary", "media", "organisation", "practice", "research")
 # Keys allowed in a table besides its string fields.
 SECTION_KEYS = set(SECTION_FIELDS) | {"resource"}
-RESOURCE_KEYS = set(RESOURCE_FIELDS) | set(RESOURCE_DATE_FIELDS)
+RESOURCE_KEYS = set(RESOURCE_FIELDS) | set(RESOURCE_DATE_FIELDS) | {"types"}
 
 
 @dataclass
@@ -49,6 +53,7 @@ class Resource:
     description: str
     note: str = ""  # stored without parentheses, e.g. "formerly BSL Zone"
     last_reviewed: dt.date | None = None  # when someone last checked the link and its entry (required in the data)
+    types: list[str] = field(default_factory=list)  # values from RESOURCE_TYPES
 
     @property
     def domain(self) -> str:
@@ -87,11 +92,30 @@ class Section:
 
     @property
     def short_label(self) -> str:
-        """Filter button text: 'German' for 'German Sign Language', else the first word."""
+        """'German' for 'German Sign Language', else the first word ('General' for 'General resources')."""
         suffix = " sign language"
         if self.name.lower().endswith(suffix):
             return self.name[: -len(suffix)]
         return self.name.split()[0]
+
+    @property
+    def is_sign_language(self) -> bool:
+        return self.name.lower().endswith(" sign language")
+
+    @property
+    def tag(self) -> str:
+        """Sign language tag on the website: 'German (DGS)', 'Hungarian', or 'general' for a section
+        that isn't one sign language, such as 'General resources'."""
+        if not self.is_sign_language:
+            return self.short_label.lower()
+        return f"{self.short_label} ({self.abbr})" if self.abbr else self.short_label
+
+    @property
+    def tag_html(self) -> str:
+        """The tag as HTML, with the abbreviation isolated so a right-to-left one keeps its brackets in place."""
+        if self.is_sign_language and self.abbr:
+            return f"{e(self.short_label)} (<bdi>{e(self.abbr)}</bdi>)"
+        return e(self.tag)
 
 
 class BuildError(Exception):
@@ -145,6 +169,24 @@ def _read_dates(
         else:
             values[key] = value
     return values
+
+
+def _read_types(table: dict, where: str, errors: list[str]) -> list[str]:
+    if "types" not in table:
+        return []
+    value = table["types"]
+    if not isinstance(value, list) or not value or not all(isinstance(v, str) for v in value):
+        errors.append(f'  {where}: \'types\' must be a non-empty list of strings, like ["dictionary"]')
+        return []
+    unknown = [v for v in value if v not in RESOURCE_TYPES]
+    if unknown:
+        errors.append(
+            f"  {where}: unknown type {', '.join(repr(v) for v in unknown)} "
+            f"(allowed: {', '.join(RESOURCE_TYPES)})"
+        )
+    if len(set(value)) != len(value):
+        errors.append(f"  {where}: 'types' lists the same type twice")
+    return value
 
 
 def _url_key(url: str) -> str:
@@ -216,6 +258,7 @@ def validate(text: str) -> tuple[list[Section], list[str]]:
                 if isinstance(raw_resource, dict)
                 else {}
             )
+            r_types = _read_types(raw_resource, r_where, errors) if isinstance(raw_resource, dict) else []
             if "url" in r_fields:
                 url = r_fields["url"]
                 _check_url(url, r_where, errors)
@@ -225,14 +268,14 @@ def validate(text: str) -> tuple[list[Section], list[str]]:
                 else:
                     seen_urls[key] = r_where
             if all(k in r_fields for k, req in RESOURCE_FIELDS.items() if req):
-                resource = Resource(**r_fields, **r_dates)
+                resource = Resource(**r_fields, **r_dates, types=r_types)
                 _check_resource(resource, r_where, errors)
                 if section:
                     section.resources.append(resource)
         if section:
             sections.append(section)
 
-    for attr, what in (("title", "heading"), ("slug", "anchor"), ("short_label", "filter label")):
+    for attr, what in (("title", "heading"), ("slug", "anchor"), ("tag", "sign language tag")):
         seen: dict[str, str] = {}
         for s in sections:
             value = getattr(s, attr)

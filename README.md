@@ -109,6 +109,7 @@ I hope you find these resources useful. If you know of any useful links that I'v
 
 ## Spanish Sign Language (Lengua de signos española, LSE)
 * [CNLSE (Centro de Normalización Lingüística de la Lengua de Signos Española)](https://cnlse.es/en?set_language=en) - Spanish state body for LSE, with a virtual library on sign language and the Deaf community, an LSE grammar illustrated with corpus examples (GramLSE), the LSE corpus (CORLSE) and answers to language questions (in Spanish, LSE, English and International Sign).
+* [CORLSE (Corpus de la Lengua de Signos Española)](https://www.corpuslse.es/) - Videos of 122 sessions with pairs of Deaf signers from 11 regions of Spain telling stories, debating and describing pictures, filterable by age, region and task, plus a video glossary of mostly linguistic terms, from the state body CNLSE (in Spanish; annotations only for accredited researchers and teachers).
 
 ## Swedish Sign Language (Svenskt teckenspråk, STS)
 * [Svenskt teckenspråkslexikon](https://teckensprakslexikon.su.se/) - Video dictionary by Stockholm University, searchable by word, handshape, location and topic (in Swedish).

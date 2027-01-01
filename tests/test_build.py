@@ -139,6 +139,21 @@ class TagTest(unittest.TestCase):
         self.assertEqual(israeli.tag_html, 'Israeli (<bdi>שס&quot;י</bdi>)')
 
 
+class SiteTest(unittest.TestCase):
+    def test_site_has_tags_sections_and_cards(self):
+        sections, _ = build.validate(
+            section(resource(types=["dictionary"]), name="General resources")
+            + section(resource(url="https://example.org/2", types=["corpus", "research"]), extra='abbr = "DGS"\n')
+        )
+        page = build.render_site(sections, dt.date(2026, 12, 31))
+        self.assertIn('data-dim="type" data-v="corpus"', page)
+        self.assertNotIn('data-v="media"', page)  # only types in use get a tag
+        self.assertIn('data-dim="lang" data-v="general-resources"', page)
+        self.assertIn('>German (<bdi>DGS</bdi>)</button>', page)
+        self.assertIn('id="german-sign-language-dgs"', page)
+        self.assertIn('data-types="corpus research"', page)
+
+
 class AnchorTest(unittest.TestCase):
     def test_github_anchor(self):
         german = build.Section("German Sign Language", "Deutsche Gebärdensprache", "DGS")

@@ -1,193 +1,244 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign Language Resources</title>
   <meta name="description" content="Free dictionaries, courses, corpora and other online resources for sign languages around the world.">
+  <script>document.documentElement.className = "js";</script>
   <style>
+    /* IBM Plex Sans, served from this site (fonts/, SIL Open Font License, see fonts/OFL.txt). */
+    @font-face {
+      font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap;
+      src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");
+      unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap;
+      src: url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format("woff2");
+      unicode-range: U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1FA-1FF, U+218-21B, U+237, U+259, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+31B, U+323, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6, U+20A8-20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF, U+2113;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap;
+      src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");
+      unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap;
+      src: url(fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format("woff2");
+      unicode-range: U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1FA-1FF, U+218-21B, U+237, U+259, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+31B, U+323, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6, U+20A8-20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF, U+2113;
+    }
+
     :root {
-      --bg: #f7f7f5;
-      --surface: #ffffff;
-      --text: #1b1b1f;
-      --muted: #5c5c66;
-      --border: #dcdce2;
-      --accent: #1d4ed8;
-      --accent-text: #ffffff;
-      --focus: #f59e0b;
       color-scheme: light dark;
+      --bg: #fbf8f1;
+      --ink: #1b211c;
+      --soft: #5b625a;
+      --line: #e3ddd0;
+      --side: #1f4a37;
+      --side-ink: #ffffff;
+      --link: #1f6b4c;
+      --type-bg: #f6e0d3;
+      --type-ink: #8a3d17;
+      --tag-line: rgba(255, 255, 255, 0.55);
+      --selected: #f2b134;
+      --selected-ink: #1b211c;
+      --focus: #f2b134;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #121216;
-        --surface: #1c1c22;
-        --text: #ececf1;
-        --muted: #a3a3b0;
-        --border: #34343e;
-        --accent: #7aa2ff;
-        --accent-text: #0b1020;
+        --bg: #12160f;
+        --ink: #e9ece6;
+        --soft: #a7aea4;
+        --line: #2a3029;
+        --side: #14301f;
+        --link: #8fd6b0;
+        --type-bg: #3d2519;
+        --type-ink: #ffc6a5;
       }
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; min-width: 0; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
-      font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      font: 16px/1.55 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    a { color: inherit; }
+    a { color: var(--link); }
+    button { font: inherit; cursor: pointer; }
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    .skip { position: absolute; left: -9999px; top: 8px; z-index: 10; padding: 8px 14px; background: var(--bg); color: var(--ink); }
+    .skip:focus { left: 8px; }
 
-    header { padding: 40px 0 8px; }
-    h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 8px; }
-    .lede { color: var(--muted); margin: 0 0 24px; max-width: 46em; }
+    .shell { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); min-height: 100vh; }
+    aside {
+      background: var(--side); color: var(--side-ink);
+      padding: 32px 24px;
+      position: sticky; top: 0; height: 100vh; overflow: auto;
+    }
+    h1 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.05; font-weight: 600; margin: 0 0 10px; }
+    .lede { font-size: 15px; opacity: 0.85; margin: 0 0 22px; }
+    aside h2 { font-size: 14px; font-weight: 600; margin: 18px 0 8px; opacity: 0.8; }
+    .no-js .filters { display: none; }
+    .cloud { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tag {
+      font-size: 14px; line-height: 1.2;
+      min-height: 34px; padding: 5px 11px;
+      border-radius: 8px; border: 1px solid var(--tag-line);
+      background: transparent; color: var(--side-ink);
+    }
+    .tag:hover { border-color: var(--side-ink); }
+    .tag[aria-pressed="true"] { background: var(--selected); border-color: var(--selected); color: var(--selected-ink); }
 
-    .controls {
-      position: sticky; top: 0; z-index: 1;
-      background: var(--bg);
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+    main { padding: 32px max(16px, 4vw) 40px; max-width: 900px; }
+    .grp h2 { font-size: 22px; font-weight: 600; line-height: 1.25; margin: 30px 0 2px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+    .grp:first-of-type h2 { margin-top: 0; }
+    .cards { list-style: none; margin: 0; padding: 0; }
+    .card {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 18px;
+      padding: 16px 0; border-bottom: 1px solid var(--line);
     }
-    .search {
-      width: 100%;
-      font: inherit;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--text);
-    }
-    .chips {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      margin-top: 12px;
-    }
-    .chip {
-      font: inherit; font-size: 0.92rem;
-      padding: 6px 14px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .chip[aria-pressed="true"] {
-      background: var(--accent); border-color: var(--accent); color: var(--accent-text);
-    }
-    @media (max-width: 640px) {
-      .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-    }
+    .head { grid-column: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; font-size: inherit; font-weight: normal; }
+    .name { font-weight: 600; font-size: 18px; text-decoration: none; }
+    .name:hover { text-decoration: underline; }
+    .note, .host { font-size: 14px; color: var(--soft); }
+    .host { overflow-wrap: anywhere; }
+    .desc { grid-column: 1; margin: 0; max-width: 65ch; }
+    .tags { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: 6px; align-content: start; justify-content: flex-end; max-width: 240px; }
+    .t { font-size: 13px; line-height: 1.4; padding: 1px 8px; border: 0; border-radius: 4px; background: var(--type-bg); color: var(--type-ink); }
+    .no-js .t { cursor: default; }
+    #empty { padding: 8px 0; }
+    #empty p { font-size: 18px; margin: 0 0 14px; }
+    .recover { font-size: 15px; min-height: 44px; padding: 8px 16px; margin: 0 8px 8px 0; border-radius: 8px; border: 0; background: var(--side); color: var(--side-ink); }
 
-    main { padding: 8px 0 40px; }
-    .lang { margin-top: 32px; scroll-margin-top: 140px; }
-    h2 { font-size: 1.25rem; margin: 0 0 12px; }
-    .count { font-size: 0.85rem; font-weight: normal; color: var(--muted); white-space: nowrap; }
-    .cards {
-      list-style: none; margin: 0; padding: 0;
-      display: grid; gap: 12px;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    }
-    .card a {
-      display: flex; flex-direction: column; gap: 6px;
-      height: 100%;
-      padding: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-decoration: none;
-    }
-    .card a:hover { border-color: var(--accent); }
-    .card-name { font-weight: 650; font-size: 1.05rem; color: var(--accent); }
-    .note { font-size: 0.85rem; color: var(--muted); }
-    .card-desc { flex: 1; }
-    .card-domain { font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
-    .empty { margin-top: 32px; color: var(--muted); }
-    [hidden] { display: none !important; }
+    .filter-bar { display: none; }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 48px;
-      color: var(--muted);
-    }
-    .suggest {
-      display: inline-block;
-      margin: 8px 0 16px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      background: var(--accent); color: var(--accent-text);
-      font-weight: 600; text-decoration: none;
-    }
+    footer { padding: 20px max(16px, 4vw) 40px; color: var(--soft); font-size: 15px; }
+    footer a { color: inherit; }
     footer p { margin: 4px 0; }
+    .suggest { display: inline-block; margin: 8px 0 12px; padding: 10px 18px; border-radius: 8px; background: var(--side); color: var(--side-ink); font-weight: 600; text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      aside { position: static; height: auto; padding: 24px 16px; }
+      .filter-bar.show {
+        display: flex; position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+        justify-content: space-between; gap: 12px; align-items: center;
+        min-height: 44px; padding: 8px 16px; border: 0;
+        background: var(--side); color: var(--side-ink); font-size: 15px; text-align: left;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+    }
+    @media (max-width: 560px) {
+      .card { grid-template-columns: minmax(0, 1fr); }
+      .tags { grid-column: 1; grid-row: auto; justify-content: flex-start; max-width: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <a class="skip" href="#resources">Skip to the resources</a>
+  <div class="shell">
+    <aside id="filters">
       <h1>Sign Language Resources</h1>
-      <p class="lede">{{total}} free online resources about sign languages around the world: dictionaries, courses, corpora, TV and more. Whether you're just starting out, a native signer, or an interpreter, you'll find something useful here.</p>
-    </header>
-  </div>
-
-  <div class="controls">
-    <div class="wrap">
-      <label for="q" class="visually-hidden" style="position:absolute;left:-9999px">Search resources</label>
-      <input id="q" class="search" type="search" placeholder="Search, e.g. “dictionary”" autocomplete="off">
-      <div class="chips" role="group" aria-label="Filter by sign language">
-        {{filters}}
+      <p class="lede">{{total}} free online resources about sign languages around the world: dictionaries, courses, corpora, TV and more.</p>
+      <div class="filters">
+        <h2 id="type-label">Resource type</h2>
+        <div class="cloud" role="group" aria-labelledby="type-label">
+            {{type_tags}}
+        </div>
+        <h2 id="lang-label">Sign language</h2>
+        <div class="cloud" role="group" aria-labelledby="lang-label">
+            {{language_tags}}
+        </div>
       </div>
+    </aside>
+
+    <div>
+      <button type="button" class="filter-bar" id="filter-bar"><span>Filters: <b id="filter-summary"></b></span><span aria-hidden="true">Change ↑</span></button>
+      <main id="resources">
+{{sections}}
+        <div id="empty" hidden aria-live="polite">
+          <p id="empty-text"></p>
+          <button type="button" class="recover" id="show-type"></button>
+          <button type="button" class="recover" id="show-lang"></button>
+        </div>
+      </main>
+
+      <footer>
+        <p><strong>Know a resource that's missing?</strong></p>
+        <a class="suggest" href="{{suggest_url}}">Suggest a resource</a>
+        <p>Please check the <a href="{{criteria_url}}">inclusion criteria</a> first.</p>
+        <p>Last updated <time datetime="{{updated_iso}}">{{updated}}</time> · <a href="{{repo_url}}">Maintained on GitHub</a></p>
+      </footer>
     </div>
   </div>
-
-  <main class="wrap">
-{{sections}}
-    <p class="empty" id="empty" hidden>No resources match your search.</p>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p><strong>Know a resource that's missing?</strong></p>
-      <a class="suggest" href="{{suggest_url}}">Suggest a resource</a>
-      <p>Please check the <a href="{{criteria_url}}">inclusion criteria</a> first.</p>
-      <p>Last updated <time datetime="{{updated_iso}}">{{updated}}</time> · <a href="{{repo_url}}">Maintained on GitHub</a></p>
-    </div>
-  </footer>
 
   <script>
     (function () {
-      var input = document.getElementById("q");
-      var chips = document.querySelectorAll(".chip");
-      var sections = document.querySelectorAll(".lang");
+      // One selected tag per cloud; the two filters combine.
+      var state = { type: "all", lang: "all" };
+      var tags = Array.prototype.slice.call(document.querySelectorAll(".tag"));
+      var cards = document.querySelectorAll(".card");
+      var groups = document.querySelectorAll(".grp");
       var empty = document.getElementById("empty");
-      var filter = "all";
+      var bar = document.getElementById("filter-bar");
+      var aside = document.getElementById("filters");
 
-      function apply() {
-        var terms = input.value.toLowerCase().normalize().trim().split(/\s+/).filter(Boolean);
-        var anyVisible = false;
-        sections.forEach(function (sec) {
-          var inFilter = filter === "all" || sec.dataset.section === filter;
-          var title = sec.querySelector("h2").textContent.toLowerCase();
-          var shown = 0;
-          sec.querySelectorAll(".card").forEach(function (card) {
-            var hay = (card.dataset.search + " " + title).normalize();
-            var ok = inFilter && terms.every(function (t) { return hay.indexOf(t) !== -1; });
-            card.hidden = !ok;
-            if (ok) shown++;
-          });
-          sec.hidden = shown === 0;
-          if (shown) anyVisible = true;
-        });
-        empty.hidden = anyVisible;
+      function label(dim) {
+        for (var i = 0; i < tags.length; i++) {
+          if (tags[i].dataset.dim === dim && tags[i].dataset.v === state[dim]) return tags[i].textContent;
+        }
+        return "";
       }
 
-      chips.forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          filter = chip.dataset.filter;
-          chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
-          apply();
+      function apply() {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var ok = (state.lang === "all" || card.dataset.lang === state.lang) &&
+                   (state.type === "all" || card.dataset.types.split(" ").indexOf(state.type) !== -1);
+          card.hidden = !ok;
+          if (ok) shown++;
         });
+        groups.forEach(function (g) { g.hidden = !g.querySelector(".card:not([hidden])"); });
+        tags.forEach(function (t) { t.setAttribute("aria-pressed", String(state[t.dataset.dim] === t.dataset.v)); });
+
+        empty.hidden = shown > 0;
+        if (!shown) {
+          // Only possible with a tag selected in both clouds.
+          document.getElementById("empty-text").textContent = "No " + label("type") + " resources for " + label("lang") + " yet.";
+          document.getElementById("show-type").textContent = "Show all " + label("type");
+          document.getElementById("show-lang").textContent = "Show all " + label("lang");
+        }
+        document.getElementById("filter-summary").textContent =
+          (state.type === "all" ? "all types" : label("type")) + " · " + (state.lang === "all" ? "all languages" : label("lang"));
+      }
+
+      function set(dim, value) { state[dim] = value; apply(); }
+
+      tags.forEach(function (t) {
+        t.addEventListener("click", function () { set(t.dataset.dim, t.dataset.v); });
       });
-      input.addEventListener("input", apply);
+      document.querySelectorAll(".card .t").forEach(function (t) {
+        t.addEventListener("click", function () { set("type", t.dataset.v); });
+      });
+      document.getElementById("show-type").addEventListener("click", function () { set("lang", "all"); });
+      document.getElementById("show-lang").addEventListener("click", function () { set("type", "all"); });
+
+      // On narrow screens the tag clouds sit above the list: once they scroll out of
+      // view, a bar at the top shows the filters and jumps back to them.
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          bar.classList.toggle("show", !entries[0].isIntersecting);
+        }).observe(aside);
+      }
+      bar.addEventListener("click", function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        aside.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        tags[0].focus({ preventScroll: true });
+      });
+
+      apply();
     })();
   </script>
 </body>

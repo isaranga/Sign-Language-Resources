@@ -18,42 +18,49 @@ name = "General resources"
   name = "Cultura Sorda"
   url = "https://cultura-sorda.org/"
   description = "Articles and materials about sign languages and the Deaf culture in general (mainly in Spanish)."
+  types = ["articles"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Cultura Surda"
   url = "https://culturasurda.net/"
   description = "Catalogue of Deaf cultural works from around the world (films, theatre, poetry, songs in sign language, Deaf cafés), with introductory texts on Deaf history and identity (in Portuguese)."
+  types = ["media", "articles"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "SIGNApuntes"
   url = "https://signapuntes.foroactivo.com/"
   description = "Notes about sign languages and related themes. In Spanish."
+  types = ["articles"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "The Sign Language Dataset Compendium"
   url = "https://www.sign-lang.uni-hamburg.de/lr/compendium/"
   description = "University of Hamburg overview of sign language corpora and lexical resources, searchable by language."
+  types = ["research"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Sign Language Processing"
   url = "https://sign-language-processing.github.io/"
   description = "Survey of computational research on sign languages (datasets, recognition, translation, notation systems)."
+  types = ["research"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "World Association of Sign Language Interpreters (WASLI)"
   url = "https://wasli.org/"
   description = "International organisation of sign language interpreters."
+  types = ["organisation"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "SignWriting"
   url = "https://www.signwriting.org/"
   description = "Writing system for sign languages, with dictionaries and literature in many sign languages."
+  types = ["dictionary", "articles"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -63,18 +70,21 @@ name = "Multilingual dictionaries"
   name = "Spread the Sign"
   url = "https://www.spreadthesign.com"
   description = "Multilingual video dictionary in several sign languages (mainly European)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Sématos"
   url = "https://www.sematos.eu/"
   description = "Multilingual video dictionary in five sign languages: Catalan (LSC), Spanish (LSE), French (LSF), German (DGS) and International Sign Language (ISL)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Asian SignBank"
   url = "https://cslds.org/asiansignbank/"
   description = "Video dictionary for several Asian sign languages."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -85,48 +95,56 @@ abbr = "ASL"
   name = "Signing Savvy"
   url = "https://signingsavvy.com"
   description = "Video dictionary."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Handspeak"
   url = "https://www.handspeak.com/"
   description = "Dictionary (including a reverse dictionary: look up a sign to find its meaning), lessons, and articles on ASL and Deaf culture."
+  types = ["dictionary", "course", "articles"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL Signbank"
   url = "https://aslsignbank.com/"
   description = "Lexical database of ASL signs (University of Connecticut and Gallaudet University), built for corpus annotation; most signs are publicly browsable."
+  types = ["dictionary", "research"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL University (LifePrint)"
   url = "https://www.lifeprint.com/index.htm"
   description = "Course and resources about ASL and Deaf culture."
+  types = ["course"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL Fingerspelling Practice"
   url = "https://asl.ms"
   description = "Receptive fingerspelling practice."
+  types = ["practice"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL Number Practice"
   url = "https://asl.bz/"
   description = "Receptive numbers practice."
+  types = ["practice"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Fingerspell.net"
   url = "https://fingerspell.net/"
   description = "Receptive fingerspelling practice (flashcards)."
+  types = ["practice"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ASL-LEX"
   url = "https://asl-lex.org/"
   description = "Interactive visualization of the ASL lexicon as a graph (each node represents a sign, and each edge connects two phonologically related signs)."
+  types = ["research"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -137,6 +155,7 @@ abbr = "Auslan"
   name = "Auslan SignBank"
   url = "https://auslan.org.au/"
   description = "Video dictionary. The site also includes information about Auslan, the Deaf community and its history."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -147,6 +166,7 @@ native = "Azərbaycan İşarət Dili"
   name = "Jestdili.az"
   url = "https://www.jestdili.az/az"
   description = "Video dictionary with over 2,700 words and 500 example sentences, plus a tool to compare some signs with International Sign, by a Deaf support organisation (mainly in Azerbaijani)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-30
 
 [[section]]
@@ -158,6 +178,7 @@ abbr = "Libras"
   name = "Dicionário Jurídico de Libras"
   url = "https://www.tjsc.jus.br/dicionario-juridico-de-libras"
   description = "Libras videos explaining legal and court terms, each with a short written definition, from the Santa Catarina State Court of Justice (in Portuguese)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -168,24 +189,28 @@ abbr = "BSL"
   name = "SignBSL"
   url = "https://www.signbsl.com/"
   description = "Video dictionary."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "BSL SignBank"
   url = "https://bslsignbank.ucl.ac.uk/"
   description = "Usage-based dictionary based on the BSL Corpus, with regional variants and search by handshape and location (UCL)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "BSL Corpus Project"
   url = "https://bslcorpusproject.org/"
   description = "A collection of video clips showing Deaf people using BSL."
+  types = ["corpus"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "BSL Glossaries of Curriculum Terms"
   url = "https://www.ssc.education.ed.ac.uk/BSL/"
   description = "BSL glossaries of curriculum terms (astronomy, biology, mathematics, etc.)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
@@ -193,6 +218,7 @@ abbr = "BSL"
   url = "https://lumotv.co.uk/"
   note = "formerly BSL Zone"
   description = "TV programmes made in BSL (dramas, documentaries, entertainment, etc.)."
+  types = ["media"]
   last_reviewed = 2026-12-22
 
 # Hidden on 2026-12-22: the site shows "Account Suspended" from its hosting
@@ -217,12 +243,14 @@ abbr = "NGT"
   name = "Global Signbank"
   url = "https://signbank.cls.ru.nl/"
   description = "Lexical database of NGT signs (also hosts datasets for other sign languages), linked to the Corpus NGT."
+  types = ["dictionary", "research"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Corpus NGT"
   url = "https://corpusngt.nl/"
   description = "Searchable corpus of NGT conversations and narratives from signers across the Netherlands (in Dutch)."
+  types = ["corpus"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -234,6 +262,7 @@ abbr = "VGT"
   name = "Corpus VGT"
   url = "https://www.corpusvgt.be/"
   description = "Searchable videos of Deaf signers from across Flanders telling stories, discussing topics and describing name signs, filterable by region, age and gender, from Ghent University and KU Leuven (in Dutch; a teacher or researcher login unlocks more videos and annotations)."
+  types = ["corpus"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -245,18 +274,21 @@ abbr = "LSF"
   name = "Wikisign"
   url = "https://lsf.wikisign.org/wiki/Wikisign:Accueil"
   description = "Wiki video dictionary (in French) (no longer updated)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Elix"
   url = "https://dico.elix-lsf.fr/"
   description = "Collaborative French/LSF video dictionary with definitions signed in LSF (in French)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Commentcasesigne"
   url = "https://commentcasesigne.fr/"
   description = "Visual dictionary searchable by picture or word, with sign videos and simple definitions for +2,000 entries, plus printable sign sheets, flashcards and games (in French)."
+  types = ["dictionary", "practice"]
   last_reviewed = 2026-12-27
 
 [[section]]
@@ -268,36 +300,42 @@ abbr = "DGS"
   name = "SignDict"
   url = "https://signdict.org/"
   description = "Video dictionary, +5,000 signs (in German and English)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "IDGS"
   url = "https://www.idgs.uni-hamburg.de/en.html"
   description = "Institute of German Sign Language and Communication of the Deaf, University of Hamburg."
+  types = ["research"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "DGS-Korpus"
   url = "https://www.sign-lang.uni-hamburg.de/dgs-korpus/"
   description = "Long-term project (2009–2027) of the Academy of Sciences in Hamburg documenting everyday DGS across Germany, with access to the public corpus (MEINE DGS, including annotated versions) and a corpus-based DGS–German dictionary (in German and English)."
+  types = ["corpus", "research"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "MEINE DGS"
   url = "https://www.meine-dgs.de/"
   description = "Public portal of the DGS Corpus: ~50 hours of conversations and stories in DGS with German subtitles."
+  types = ["corpus"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Sign2MINT"
   url = "https://sign2mint.de/"
   description = "DGS dictionary of technical signs for science, technology, engineering and mathematics (STEM/MINT) (in German)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Sign4All"
   url = "https://www.sign4all.info/sgo/"
   description = "Video dictionary of +15,000 technical and job-related signs (health, trades, IT, aviation, science, etc.), searchable by word, sign form or occupational field, from a project funded by the German Federal Ministry of Labour and Social Affairs (in German)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-30
 
 [[section]]
@@ -308,6 +346,7 @@ native = "Magyar jelnyelv"
   name = "Hallatlan"
   url = "https://www.hallatlan.hu/"
   description = "Video dictionary (3,000+ signs by topic) and weekly news in sign language, by the Hallatlan Foundation; also offers paid A1–C1 courses (in Hungarian)."
+  types = ["dictionary", "media"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -319,18 +358,21 @@ abbr = 'שס"י'
   name = "The Corpus of Israeli Sign Language"
   url = "https://islcorpus.com/"
   description = "Videos of 120 Deaf signers from four regions of Israel in conversations, stories and picture-naming tasks, with written descriptions of the signing, from Bar-Ilan University (in English, Hebrew and Arabic; free registration to see all data)."
+  types = ["corpus"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "Sign Language Research Lab"
   url = "https://signlab.haifa.ac.il/"
   description = "University of Haifa research group studying Israeli Sign Language, Al-Sayyid Bedouin Sign Language and other village sign languages in Israel, with short summaries of each project."
+  types = ["research"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "ISL Dictionary"
   url = "https://isl.danfishgold.com/"
   description = "Video dictionary of about 2,300 Israeli Sign Language signs, based on the former SELA online dictionary (Hebrew, partial English)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -343,6 +385,7 @@ abbr = "LSM"
   url = "https://libreacceso.org/bibliografia/bibliografias-discapacidad-auditiva/manos-con-voz-diccionario-de-lengua-de-senas-mexicana/"
   note = "download page for the PDF file"
   description = "Dictionary of Mexican Sign Language - by CONAPRED (In Spanish)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -353,12 +396,14 @@ abbr = "NZSL"
   name = "The Online Dictionary of New Zealand Sign Language"
   url = "https://www.nzsl.nz/"
   description = "Video dictionary (can be searched by English or Maori keywords)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "TeachSign"
   url = "https://www.teachsign.org.nz/learners/learning-resources/"
   description = "Portal of resources for NZSL learners."
+  types = ["course"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -369,6 +414,7 @@ abbr = "SgSL"
   name = "SgSL Sign Bank"
   url = "https://blogs.ntu.edu.sg/sgslsignbank/"
   description = "Dictionary of over 1,600 signs, each shown as an animated GIF with a written description of handshape, orientation and location (Nanyang Technological University and the Singapore Association for the Deaf)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -380,6 +426,7 @@ abbr = "LSE"
   name = "CNLSE (Centro de Normalización Lingüística de la Lengua de Signos Española)"
   url = "https://cnlse.es/en?set_language=en"
   description = "Spanish state body for LSE, with a virtual library on sign language and the Deaf community, an LSE grammar illustrated with corpus examples (GramLSE), the LSE corpus (CORLSE) and answers to language questions (in Spanish, LSE, English and International Sign)."
+  types = ["organisation", "research"]
   last_reviewed = 2026-12-22
 
 [[section]]
@@ -391,10 +438,12 @@ abbr = "STS"
   name = "Svenskt teckenspråkslexikon"
   url = "https://teckensprakslexikon.su.se/"
   description = "Video dictionary by Stockholm University, searchable by word, handshape, location and topic (in Swedish)."
+  types = ["dictionary"]
   last_reviewed = 2026-12-22
 
   [[section.resource]]
   name = "STS-korpus"
   url = "https://teckensprakskorpus.su.se"
   description = "Searchable, annotated corpus of Swedish Sign Language (Stockholm University) (in Swedish)."
+  types = ["corpus"]
   last_reviewed = 2026-12-22

@@ -8,7 +8,7 @@ Readers are sign language learners, native signers, interpreters and researchers
 
 - `data/resources.toml` is the single source of truth. `README.md` and the website (`templates/index.html` → `site/`) are generated from it by `scripts/build.py`.
 - Never edit `README.md` by hand: the next build overwrites it. To change the intro or layout, edit `templates/README.template.md` or `templates/index.html`.
-- The fields (`name`, `url`, `note`, `description`, `last_reviewed`; for sections `name`, `native`, `abbr`) are described in `CONTRIBUTING.md`.
+- The fields (`name`, `url`, `note`, `description`, `types`, `last_reviewed`; for sections `name`, `native`, `abbr`) and the allowed types are described in `CONTRIBUTING.md`. Give every new entry its `types`, chosen from what you checked on the live site.
 - After changing the data, run `python scripts/build.py` (Python 3.11+, no packages), then `python scripts/build.py --check`. Commit `data/resources.toml` together with the regenerated `README.md`. Don't commit `site/`.
 - After changing `scripts/build.py`, run the tests: `python -m unittest discover -s tests`. CI runs `--check` and the tests on every pull request.
 

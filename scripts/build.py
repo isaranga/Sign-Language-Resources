@@ -15,6 +15,7 @@ import difflib
 import html
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -25,6 +26,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_TEMPLATE = ROOT / "templates" / "index.html"
+SITE_FONTS = ROOT / "templates" / "fonts"  # copied to site/fonts
 README_TEMPLATE = ROOT / "templates" / "README.template.md"
 
 REPO_URL = "https://github.com/isaranga/Sign-Language-Resources"
@@ -37,9 +39,13 @@ SECTION_FIELDS = {"name": True, "native": False, "abbr": False}
 RESOURCE_FIELDS = {"name": True, "url": True, "description": True, "note": False}
 # Date fields, written as TOML dates without quotes: last_reviewed = 2026-12-22.
 RESOURCE_DATE_FIELDS = {"last_reviewed": True}
+# What kind of resource an entry is (required): `types = ["dictionary", "course"]`. Only these
+# values are accepted, so a typo fails the check instead of making a new tag on the
+# website. The site lists the type tags in this order.
+RESOURCE_TYPES = ("articles", "corpus", "course", "dictionary", "media", "organisation", "practice", "research")
 # Keys allowed in a table besides its string fields.
 SECTION_KEYS = set(SECTION_FIELDS) | {"resource"}
-RESOURCE_KEYS = set(RESOURCE_FIELDS) | set(RESOURCE_DATE_FIELDS)
+RESOURCE_KEYS = set(RESOURCE_FIELDS) | set(RESOURCE_DATE_FIELDS) | {"types"}
 
 
 @dataclass
@@ -49,6 +55,7 @@ class Resource:
     description: str
     note: str = ""  # stored without parentheses, e.g. "formerly BSL Zone"
     last_reviewed: dt.date | None = None  # when someone last checked the link and its entry (required in the data)
+    types: list[str] = field(default_factory=list)  # values from RESOURCE_TYPES
 
     @property
     def domain(self) -> str:
@@ -87,11 +94,30 @@ class Section:
 
     @property
     def short_label(self) -> str:
-        """Filter button text: 'German' for 'German Sign Language', else the first word."""
+        """'German' for 'German Sign Language', else the first word ('General' for 'General resources')."""
         suffix = " sign language"
         if self.name.lower().endswith(suffix):
             return self.name[: -len(suffix)]
         return self.name.split()[0]
+
+    @property
+    def is_sign_language(self) -> bool:
+        return self.name.lower().endswith(" sign language")
+
+    @property
+    def tag(self) -> str:
+        """Sign language tag on the website: 'German (DGS)', 'Hungarian', or 'general' for a section
+        that isn't one sign language, such as 'General resources'."""
+        if not self.is_sign_language:
+            return self.short_label.lower()
+        return f"{self.short_label} ({self.abbr})" if self.abbr else self.short_label
+
+    @property
+    def tag_html(self) -> str:
+        """The tag as HTML, with the abbreviation isolated so a right-to-left one keeps its brackets in place."""
+        if self.is_sign_language and self.abbr:
+            return f"{e(self.short_label)} (<bdi>{e(self.abbr)}</bdi>)"
+        return e(self.tag)
 
 
 class BuildError(Exception):
@@ -145,6 +171,25 @@ def _read_dates(
         else:
             values[key] = value
     return values
+
+
+def _read_types(table: dict, where: str, errors: list[str]) -> list[str]:
+    if "types" not in table:
+        errors.append(f"  {where}: missing 'types'")
+        return []
+    value = table["types"]
+    if not isinstance(value, list) or not value or not all(isinstance(v, str) for v in value):
+        errors.append(f'  {where}: \'types\' must be a non-empty list of strings, like ["dictionary"]')
+        return []
+    unknown = [v for v in value if v not in RESOURCE_TYPES]
+    if unknown:
+        errors.append(
+            f"  {where}: unknown type {', '.join(repr(v) for v in unknown)} "
+            f"(allowed: {', '.join(RESOURCE_TYPES)})"
+        )
+    if len(set(value)) != len(value):
+        errors.append(f"  {where}: 'types' lists the same type twice")
+    return value
 
 
 def _url_key(url: str) -> str:
@@ -216,6 +261,7 @@ def validate(text: str) -> tuple[list[Section], list[str]]:
                 if isinstance(raw_resource, dict)
                 else {}
             )
+            r_types = _read_types(raw_resource, r_where, errors) if isinstance(raw_resource, dict) else []
             if "url" in r_fields:
                 url = r_fields["url"]
                 _check_url(url, r_where, errors)
@@ -225,14 +271,14 @@ def validate(text: str) -> tuple[list[Section], list[str]]:
                 else:
                     seen_urls[key] = r_where
             if all(k in r_fields for k, req in RESOURCE_FIELDS.items() if req):
-                resource = Resource(**r_fields, **r_dates)
+                resource = Resource(**r_fields, **r_dates, types=r_types)
                 _check_resource(resource, r_where, errors)
                 if section:
                     section.resources.append(resource)
         if section:
             sections.append(section)
 
-    for attr, what in (("title", "heading"), ("slug", "anchor"), ("short_label", "filter label")):
+    for attr, what in (("title", "heading"), ("slug", "anchor"), ("tag", "sign language tag")):
         seen: dict[str, str] = {}
         for s in sections:
             value = getattr(s, attr)
@@ -314,37 +360,45 @@ def e(text: str) -> str:
     return html.escape(text, quote=True)
 
 
-def render_filters(sections: list[Section]) -> str:
-    buttons = ['<button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>']
-    for s in sections:
-        buttons.append(
-            f'<button type="button" class="chip" data-filter="{e(s.slug)}" '
-            f'aria-pressed="false" title="{e(s.title)}">{e(s.short_label)}</button>'
-        )
-    return "\n        ".join(buttons)
+def _tag_button(dim: str, value: str, label_html: str, pressed: bool = False) -> str:
+    return (
+        f'<button type="button" class="tag" data-dim="{dim}" data-v="{e(value)}" '
+        f'aria-pressed="{str(pressed).lower()}">{label_html}</button>'
+    )
 
 
-def render_card(r: Resource) -> str:
+def render_type_tags(sections: list[Section]) -> str:
+    used = {t for s in sections for r in s.resources for t in r.types}
+    buttons = [_tag_button("type", "all", "all", pressed=True)]
+    buttons += [_tag_button("type", t, e(t)) for t in RESOURCE_TYPES if t in used]
+    return "\n            ".join(buttons)
+
+
+def render_language_tags(sections: list[Section]) -> str:
+    """One tag per section, in the order of the sections on the page."""
+    buttons = [_tag_button("lang", "all", "all", pressed=True)]
+    buttons += [_tag_button("lang", s.slug, s.tag_html) for s in sections]
+    return "\n            ".join(buttons)
+
+
+def render_card(r: Resource, s: Section) -> str:
     note = f' <span class="note">{e(r.note_text)}</span>' if r.note else ""
-    search = e(f"{r.name} {r.note_text} {r.description} {r.domain}".lower())
+    tags = "".join(f'<button type="button" class="t" data-v="{e(t)}">{e(t)}</button>' for t in r.types)
     return f"""\
-          <li class="card" data-search="{search}">
-            <a href="{e(r.url)}">
-              <span class="card-name">{e(r.name)}</span>{note}
-              <span class="card-desc">{e(r.description)}</span>
-              <span class="card-domain">{e(r.domain)}</span>
-            </a>
+          <li class="card" data-lang="{e(s.slug)}" data-types="{e(' '.join(r.types))}">
+            <h3 class="head"><a class="name" href="{e(r.url)}">{e(r.name)}</a>{note} <span class="host">{e(r.domain)}</span></h3>
+            <p class="desc">{e(r.description)}</p>
+            <div class="tags">{tags}</div>
           </li>"""
 
 
 def render_sections(sections: list[Section]) -> str:
     out = []
     for s in sections:
-        count = len(s.resources)
-        cards = "\n".join(render_card(r) for r in s.resources)
+        cards = "\n".join(render_card(r, s) for r in s.resources)
         out.append(f"""\
-      <section class="lang" id="{e(s.slug)}" data-section="{e(s.slug)}">
-        <h2>{e(s.title)} <span class="count">{count} link{'s' if count != 1 else ''}</span></h2>
+      <section class="grp" id="{e(s.slug)}">
+        <h2>{e(s.title)}</h2>
         <ul class="cards">
 {cards}
         </ul>
@@ -357,7 +411,8 @@ def render_site(sections: list[Section], updated: dt.date) -> str:
     return fill(
         SITE_TEMPLATE.read_text(encoding="utf-8"),
         {
-            "{{filters}}": render_filters(sections),
+            "{{type_tags}}": render_type_tags(sections),
+            "{{language_tags}}": render_language_tags(sections),
             "{{sections}}": render_sections(sections),
             "{{total}}": str(total),
             "{{updated_iso}}": updated.isoformat(),
@@ -376,6 +431,7 @@ def build(data: Path, readme: Path, out_dir: Path) -> int:
     page = render_site(sections, last_updated(data))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(page, encoding="utf-8")
+    shutil.copytree(SITE_FONTS, out_dir / "fonts", dirs_exist_ok=True)
     return sum(len(s.resources) for s in sections)
 
 

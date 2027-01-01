@@ -20,6 +20,7 @@ abbr = "BSL"
   url = "https://lumotv.co.uk/"
   note = "formerly BSL Zone"
   description = "TV programmes made in BSL."
+  types = ["media"]
   last_reviewed = 2026-12-22
 """
 
@@ -36,6 +37,7 @@ def resource(**fields: object) -> str:
         "name": "Site",
         "url": "https://example.org/",
         "description": "Things.",
+        "types": ["dictionary"],
         "last_reviewed": dt.date(2026, 12, 22),
     } | fields
     values = {k: v for k, v in values.items() if v is not None}  # pass None to leave a field out
@@ -101,13 +103,58 @@ class ValidateTest(unittest.TestCase):
 
     def test_duplicate_headings_and_labels(self):
         self.assertIn("same heading", self.errors(section(name="German Sign Language") + section(name="German Sign Language")))
-        self.assertIn("same filter label", self.errors(section(name="General resources") + section(name="General links")))
+        self.assertIn("same sign language tag", self.errors(section(name="General resources") + section(name="General links")))
 
     def test_collects_every_error(self):
         msg = self.errors(section(resource(description="lower"), resource(url="ftp://y.org/")))
         self.assertIn("capital letter", msg)
         self.assertIn("end with a period", msg)
         self.assertIn("must start with https://", msg)
+
+
+class TypesTest(unittest.TestCase):
+    def errors(self, text: str) -> str:
+        with self.assertRaises(build.BuildError) as ctx:
+            build.validate(text)
+        return str(ctx.exception)
+
+    def test_types_are_read(self):
+        sections, _ = build.validate(section(resource(types=["dictionary", "course"])))
+        self.assertEqual(sections[0].resources[0].types, ["dictionary", "course"])
+
+    def test_bad_types(self):
+        self.assertIn("unknown type 'dictionnary'", self.errors(section(resource(types=["dictionnary"]))))
+        self.assertIn("non-empty list", self.errors(section(resource(types=[]))))
+        self.assertIn("non-empty list", self.errors(section(resource(types="dictionary"))))
+        self.assertIn("same type twice", self.errors(section(resource(types=["media", "media"]))))
+        self.assertIn("missing 'types'", self.errors(section(resource(types=None))))
+
+
+class TagTest(unittest.TestCase):
+    def test_sign_language_tags(self):
+        self.assertEqual(build.Section("German Sign Language", "Deutsche Gebärdensprache", "DGS").tag, "German (DGS)")
+        self.assertEqual(build.Section("Hungarian Sign Language", "Magyar jelnyelv").tag, "Hungarian")
+        self.assertEqual(build.Section("General resources").tag, "general")
+        self.assertEqual(build.Section("Multilingual dictionaries").tag, "multilingual")
+
+    def test_right_to_left_abbreviation_is_isolated(self):
+        israeli = build.Section("Israeli Sign Language", abbr='שס"י')
+        self.assertEqual(israeli.tag_html, 'Israeli (<bdi>שס&quot;י</bdi>)')
+
+
+class SiteTest(unittest.TestCase):
+    def test_site_has_tags_sections_and_cards(self):
+        sections, _ = build.validate(
+            section(resource(types=["dictionary"]), name="General resources")
+            + section(resource(url="https://example.org/2", types=["corpus", "research"]), extra='abbr = "DGS"\n')
+        )
+        page = build.render_site(sections, dt.date(2026, 12, 31))
+        self.assertIn('data-dim="type" data-v="corpus"', page)
+        self.assertNotIn('data-v="media"', page)  # only types in use get a tag
+        self.assertIn('data-dim="lang" data-v="general-resources"', page)
+        self.assertIn('>German (<bdi>DGS</bdi>)</button>', page)
+        self.assertIn('id="german-sign-language-dgs"', page)
+        self.assertIn('data-types="corpus research"', page)
 
 
 class AnchorTest(unittest.TestCase):

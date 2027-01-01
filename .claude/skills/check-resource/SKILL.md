@@ -67,9 +67,10 @@ Lead with the verdict, then the table, then context.
   name = "<Name>"
   url = "<url>"
   description = "<Short description (language notes).>"
+  types = ["<type>", ...]
   last_reviewed = <today's date, YYYY-MM-DD, without quotes>
 ```
 
-Match the existing entries in `data/resources.toml` for the suggested entry. Add `note = "..."` only for extra information about the name (e.g. `note = "formerly BSL Zone"`, without parentheses). The description starts with a capital letter, ends with a full stop, and mentions the language when the site isn't in English (e.g. "(mainly in Spanish)."). Name the section it belongs in. Use "Multilingual dictionaries" or "General resources" when no single sign language fits.
+Match the existing entries in `data/resources.toml` for the suggested entry. Add `note = "..."` only for extra information about the name (e.g. `note = "formerly BSL Zone"`, without parentheses). The description starts with a capital letter, ends with a full stop, and mentions the language when the site isn't in English (e.g. "(mainly in Spanish)."). Give `types` from the list in CONTRIBUTING.md, based on what the site offers. Name the section it belongs in. Use "Multilingual dictionaries" or "General resources" when no single sign language fits.
 
 Keep the report direct: state failures plainly and give a firm recommendation. Say how confident you are when the call is genuinely borderline.

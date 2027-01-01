@@ -39,7 +39,7 @@ SECTION_FIELDS = {"name": True, "native": False, "abbr": False}
 RESOURCE_FIELDS = {"name": True, "url": True, "description": True, "note": False}
 # Date fields, written as TOML dates without quotes: last_reviewed = 2026-12-22.
 RESOURCE_DATE_FIELDS = {"last_reviewed": True}
-# What kind of resource an entry is: `types = ["dictionary", "course"]`. Only these
+# What kind of resource an entry is (required): `types = ["dictionary", "course"]`. Only these
 # values are accepted, so a typo fails the check instead of making a new tag on the
 # website. The site lists the type tags in this order.
 RESOURCE_TYPES = ("articles", "corpus", "course", "dictionary", "media", "organisation", "practice", "research")
@@ -175,6 +175,7 @@ def _read_dates(
 
 def _read_types(table: dict, where: str, errors: list[str]) -> list[str]:
     if "types" not in table:
+        errors.append(f"  {where}: missing 'types'")
         return []
     value = table["types"]
     if not isinstance(value, list) or not value or not all(isinstance(v, str) for v in value):

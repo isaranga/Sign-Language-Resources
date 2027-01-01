@@ -20,6 +20,7 @@ abbr = "BSL"
   url = "https://lumotv.co.uk/"
   note = "formerly BSL Zone"
   description = "TV programmes made in BSL."
+  types = ["media"]
   last_reviewed = 2026-12-22
 """
 
@@ -36,6 +37,7 @@ def resource(**fields: object) -> str:
         "name": "Site",
         "url": "https://example.org/",
         "description": "Things.",
+        "types": ["dictionary"],
         "last_reviewed": dt.date(2026, 12, 22),
     } | fields
     values = {k: v for k, v in values.items() if v is not None}  # pass None to leave a field out
@@ -125,6 +127,7 @@ class TypesTest(unittest.TestCase):
         self.assertIn("non-empty list", self.errors(section(resource(types=[]))))
         self.assertIn("non-empty list", self.errors(section(resource(types="dictionary"))))
         self.assertIn("same type twice", self.errors(section(resource(types=["media", "media"]))))
+        self.assertIn("missing 'types'", self.errors(section(resource(types=None))))
 
 
 class TagTest(unittest.TestCase):
